@@ -40,7 +40,7 @@ for ( $i = 0; $i < 2; $i ++ ) {
                             <td style="padding-top: 5px;">
                                 <p style="<?php echo esc_attr( $name_size ) ?>">Product name</p>
                                 <p style="<?php echo esc_attr( $quantity_size ) ?>"><?php echo esc_html( $trans_quantity ) ?> 1</p>
-                                <p style="<?php echo esc_attr( $price_size ) ?>"><?php echo wc_price( 25 ) ?></p>
+                                <p style="<?php echo esc_attr( $price_size ) ?>"><?php echo wp_kses( wc_price( 25 ) , viwec_allowed_html()); ?></p>
                             </td>
                         </tr>
                     </table>

@@ -68,21 +68,24 @@ if ( ! class_exists( 'VillaThemeDeactivateSurvey' ) ) :
             <div class="villatheme-deactivate-modal" id="villatheme-deactivate-survey-modal">
                 <div class="villatheme-deactivate-modal-wrap">
                     <div class="villatheme-deactivate-modal-header">
-                        <h3><?php _e( 'If you have a moment, please let us know why you are deactivating:', 'viwec-email-template-customizer' ); ?></h3>
+                        <h3><?php esc_html_e( 'If you have a moment, please let us know why you are deactivating:', 'viwec-email-template-customizer' ); ?></h3>
                     </div>
                     <div class="villatheme-deactivate-modal-body">
                         <ul class="reasons">
 							<?php foreach ( $reasons as $reason ) { ?>
                                 <li data-type="<?php echo esc_attr( $reason['type'] ); ?>" data-placeholder="<?php echo esc_attr( $reason['placeholder'] ); ?>">
-                                    <label><input type="radio" name="selected-reason" value="<?php echo $reason['id']; ?>"> <?php echo $reason['text']; ?></label>
+                                    <label>
+                                        <input type="radio" name="selected-reason" value="<?php echo esc_attr( $reason['id'] ); ?>">
+										<?php echo esc_html( $reason['text'] ); ?>
+                                    </label>
                                 </li>
 							<?php } ?>
                         </ul>
                     </div>
                     <div class="villatheme-deactivate-modal-footer">
-                        <a href="#" class="dont-bother-me"><?php _e( 'I rather wouldn\'t say', 'viwec-email-template-customizer' ); ?></a>
-                        <button class="button-primary villatheme-deactivate-submit"><?php _e( 'Submit & Deactivate', 'viwec-email-template-customizer' ); ?></button>
-                        <button class="button-secondary villatheme-model-cancel"><?php _e( 'Cancel', 'viwec-email-template-customizer' ); ?></button>
+                        <a href="#" class="dont-bother-me"><?php esc_html_e( 'I rather wouldn\'t say', 'viwec-email-template-customizer' ); ?></a>
+                        <button class="button-primary villatheme-deactivate-submit"><?php esc_html_e( 'Submit & Deactivate', 'viwec-email-template-customizer' ); ?></button>
+                        <button class="button-secondary villatheme-model-cancel"><?php esc_html_e( 'Cancel', 'viwec-email-template-customizer' ); ?></button>
                     </div>
                 </div>
             </div>

@@ -15,16 +15,21 @@ class Compatible {
 		add_filter( 'viwec_register_replace_shortcode', [ $this, 'woocommerce_correios' ], 10, 3 );
 		add_filter( 'woocommerce_api_create_order', array( $this, 'legacy_orders_update' ), 200, 2 );
 		add_filter( 'woocommerce_api_edit_order', array( $this, 'legacy_orders_update' ), 200, 2 );
+		add_action( 'woocommerce_rest_insert_shop_order_object', array( $this, 'rest_orders_update' ), 200, 3 );
+		add_action( 'woocommerce_rest_insert_order_object', array( $this, 'rest_orders_update' ), 200, 3 );
 		add_filter( 'viwec_register_email_type', array( $this, 'register_email_type' ) );
 		add_filter( 'viwec_live_edit_shortcodes', array( $this, 'register_render_preview_shortcode' ), 20 );
 		add_filter( 'viwec_register_preview_shortcode', array( $this, 'register_render_preview_shortcode' ), 20 );
 		/*^-------------------Claudio Sanches - Correios for WooCommerce-------------------*/
 
+		/*------------------TrackShip for WooCommerce-----------------*/
+		add_filter( 'trackship_mail_content', [ $this, 'trackship_mail_content' ], 99, 2 );
+		/*------------------TrackShip for WooCommerce-----------------*/
 	}
 
 	public static function init() {
 		if ( null == self::$instance ) {
-			self::$instance = new self;
+			self::$instance = new self();
 		}
 
 		return self::$instance;
@@ -33,18 +38,21 @@ class Compatible {
 	/*begin-------------------Claudio Sanches - Correios for WooCommerce-------------------*/
 
 	public function register_email_type( $emails ) {
-		$emails['correios_tracking'] = [
-			'name' => __( 'Correios Tracking Code', 'woo-abandoned-cart-recovery' ),
-		];
+		if ( class_exists( 'WC_Correios' ) ) {
+			$emails['correios_tracking'] = [
+				'name' => __( 'Correios Tracking Code', 'viwec-email-template-customizer' ),
+			];
+		}
 
 		return $emails;
 	}
 
 	public function register_render_preview_shortcode( $sc ) {
-
-		$sc['correios_tracking'] = array(
-			'{correios_tracking_code}' => 'WC_Correios_Tracking_Code',
-		);
+		if ( class_exists( 'WC_Correios' ) ) {
+			$sc['correios_tracking'] = array(
+				'{correios_tracking_code}' => 'WC_Correios_Tracking_Code',
+			);
+		}
 
 		return $sc;
 	}
@@ -55,21 +63,34 @@ class Compatible {
 		}
 	}
 
+	public function rest_orders_update( $order, $request = null, $creating = false ) {
+		if ( ! is_object( $request ) || ! method_exists( $request, 'get_param' ) ) {
+			return;
+		}
+		$tracking = $request->get_param( 'correios_tracking_code' );
+		if ( null !== $tracking && '' !== $tracking ) {
+			$this->correios_tracking_code = sanitize_text_field( (string) $tracking );
+		}
+	}
+
 	public function woocommerce_correios( $shortcodes, $object, $args ) {
 		if ( empty( $args ) ) {
 			return $shortcodes;
 		}
-		if ( isset( $args['email'] ) && is_a( $args['email'], 'WC_Correios_Tracking_Email' ) ) {
 
-			$tracking_code = ! empty( $_POST['tracking_code'] ) ? sanitize_text_field( $_POST['tracking_code'] ) : $this->correios_tracking_code;
+		if ( isset( $args['email'] ) && is_a( $args['email'], 'WC_Correios_Tracking_Email' ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification
+			$tracking_code = ! empty( $_POST['tracking_code'] ) ? sanitize_text_field( wp_unslash( $_POST['tracking_code'] ) ) : $this->correios_tracking_code;
 
 			if ( empty( $tracking_code ) ) {
 				$tracking_codes = wc_correios_get_tracking_codes( $object );
 			} else {
 				$tracking_codes = array( $tracking_code );
 			}
+
 //			$tracking_codes = $args['email']->get_tracking_codes( $tracking_codes );
-			$_tracking_code = implode( $tracking_codes );
+
+			$_tracking_code = is_array( $tracking_codes ) ? implode( '', $tracking_codes ) : (string) $tracking_codes;
 
 			$shortcodes['correios_tracking_code'] = [ '{correios_tracking_code}' => $_tracking_code ];
 		}
@@ -78,5 +99,27 @@ class Compatible {
 	}
 	/*end-------------------Claudio Sanches - Correios for WooCommerce-------------------*/
 
+	/*Begin ---------------TrackShip for WooCommerce-----------------*/
+	public function trackship_mail_content( $message, $trackship_heading ) {
+		if ( is_customize_preview() || isset( $_REQUEST['shipment-email-customizer-preview'] ) ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return $message;
+		}
+		$default_temp_id = Email_Trigger::init()->get_default_template();
+		$email_render    = Email_Render::init();
+
+
+		$email_render->recover_heading       = $trackship_heading;
+		$email_render->other_message_content = $message;
+		$email_render->use_default_template  = true;
+		$data                                = get_post_meta( $default_temp_id, 'viwec_email_structure', true );
+		$data                                = json_decode( Init::html_entity_decode( $data ), true );
+
+
+		ob_start();
+		$email_render->render( $data );
+		$message = ob_get_clean();
+		return $message;
+	}
+	/*End ---------------TrackShip for WooCommerce-----------------*/
 
 }

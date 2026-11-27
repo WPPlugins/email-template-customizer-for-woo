@@ -1,0 +1,1492 @@
+# Copyright (C) 2026 Mailonix - Email Template Customizer for WooCommerce
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mailonix - Email Template Customizer for WooCommerce 1.3.5.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/viwec-email-template-customizer/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-05 06:34+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: audit-fix-i18n.php\n"
+"X-Domain: viwec-email-template-customizer\n"
+#: includes/system-status.php:206
+msgid "(plain)"
+msgstr ""
+
+#: includes/i18n.php:17
+msgid "1 Column"
+msgstr ""
+
+#: includes/i18n.php:18
+msgid "2 Columns"
+msgstr ""
+
+#: includes/i18n.php:19
+msgid "3 Columns"
+msgstr ""
+
+#: includes/i18n.php:20
+msgid "4 Columns"
+msgstr ""
+
+#: includes/system-status.php:146
+msgid "A report was sent recently. Please wait a few minutes before sending again."
+msgstr ""
+
+#: includes/system-status.php:332
+msgid "Active"
+msgstr ""
+
+#: includes/system-status.php:374
+msgid "Active plugins"
+msgstr ""
+
+#: includes/system-status.php:342
+msgid "Active theme"
+msgstr ""
+
+#: includes/system-status.php:130
+msgid "Active theme & plugins"
+msgstr ""
+
+#: includes/email-builder.php:578
+msgid "Add Email Subject"
+msgstr ""
+
+#: includes/email-builder.php:102
+msgid "Add New"
+msgstr ""
+
+#: includes/email-builder.php:101
+msgid "Add New Email Template"
+msgstr ""
+
+#: includes/templates/email-editor.php:59
+msgid "Add new"
+msgstr ""
+
+#: includes/email-builder.php:545
+#: includes/templates/email-type.php:20
+msgid "Admin"
+msgstr ""
+
+#: includes/email-builder.php:157
+msgid "Admin's note for this template"
+msgstr ""
+
+#: includes/email-builder.php:100
+msgid "All Emails"
+msgstr ""
+
+#: includes/i18n.php:88
+msgid "All category"
+msgstr ""
+
+#: includes/i18n.php:59
+msgid "Allow free shipping"
+msgstr ""
+
+#: includes/templates/email-rules.php:43
+msgid "Apply to Payments methods"
+msgstr ""
+
+#: includes/templates/email-rules.php:22
+msgid "Apply to billing countries"
+msgstr ""
+
+#: includes/templates/email-rules.php:29
+msgid "Apply to categories"
+msgstr ""
+
+#: includes/templates/email-rules.php:15
+msgid "Apply to languages"
+msgstr ""
+
+#: includes/templates/email-rules.php:55
+msgid "Apply to max order"
+msgstr ""
+
+#: includes/templates/email-rules.php:49
+msgid "Apply to min order"
+msgstr ""
+
+#: includes/templates/email-rules.php:36
+msgid "Apply to products"
+msgstr ""
+
+#: includes/email-builder.php:165
+msgid "Attachment files"
+msgstr ""
+
+#: includes/i18n.php:108
+msgid "Auto add to cart in product URL"
+msgstr ""
+
+#: includes/templates/email-editor.php:111
+msgid "Background"
+msgstr ""
+
+#: includes/email-samples.php:52
+#: includes/email-samples.php:59
+#: includes/email-samples.php:67
+#: includes/email-samples.php:74
+#: includes/email-samples.php:82
+#: includes/email-samples.php:88
+#: includes/email-samples.php:94
+#: includes/email-samples.php:101
+#: includes/email-samples.php:108
+#: includes/email-samples.php:115
+#: includes/email-samples.php:122
+#: includes/email-samples.php:129
+#: includes/email-samples.php:136
+#: includes/email-samples.php:143
+#: includes/email-samples.php:150
+#: includes/email-samples.php:157
+#: includes/email-samples.php:163
+#: includes/i18n.php:12
+msgid "Basic"
+msgstr ""
+
+#: includes/i18n.php:80
+msgid "Best rated"
+msgstr ""
+
+#: includes/i18n.php:79
+msgid "Best seller"
+msgstr ""
+
+#: includes/i18n.php:31
+#: includes/templates/email-editor.php:605
+msgid "Billing address"
+msgstr ""
+
+#: includes/init.php:65
+#: includes/init.php:73
+#: includes/init.php:81
+#: includes/init.php:89
+#: includes/init.php:101
+#: includes/init.php:114
+#: includes/init.php:136
+#: includes/init.php:149
+#: includes/init.php:162
+#: includes/init.php:175
+#: includes/init.php:187
+#: includes/init.php:200
+#: includes/init.php:213
+#: includes/init.php:226
+#: includes/init.php:244
+#: includes/init.php:252
+#: includes/init.php:260
+#: includes/init.php:268
+#: includes/init.php:280
+#: includes/init.php:293
+#: includes/init.php:315
+#: includes/init.php:328
+#: includes/init.php:341
+#: includes/init.php:354
+#: includes/init.php:366
+#: includes/init.php:379
+#: includes/init.php:392
+#: includes/init.php:405
+msgid "Black"
+msgstr ""
+
+#: includes/init.php:108
+#: includes/init.php:121
+#: includes/init.php:143
+#: includes/init.php:156
+#: includes/init.php:169
+#: includes/init.php:182
+#: includes/init.php:194
+#: includes/init.php:207
+#: includes/init.php:220
+#: includes/init.php:233
+#: includes/init.php:287
+#: includes/init.php:300
+#: includes/init.php:322
+#: includes/init.php:335
+#: includes/init.php:348
+#: includes/init.php:361
+#: includes/init.php:373
+#: includes/init.php:386
+#: includes/init.php:399
+#: includes/init.php:412
+msgid "Black - White"
+msgstr ""
+
+#: includes/init.php:130
+#: includes/init.php:309
+msgid "Black - White New"
+msgstr ""
+
+#: includes/init.php:123
+#: includes/init.php:302
+msgid "Black New"
+msgstr ""
+
+#: includes/init.php:105
+#: includes/init.php:118
+#: includes/init.php:140
+#: includes/init.php:153
+#: includes/init.php:166
+#: includes/init.php:179
+#: includes/init.php:191
+#: includes/init.php:204
+#: includes/init.php:217
+#: includes/init.php:230
+#: includes/init.php:284
+#: includes/init.php:297
+#: includes/init.php:319
+#: includes/init.php:332
+#: includes/init.php:345
+#: includes/init.php:358
+#: includes/init.php:370
+#: includes/init.php:383
+#: includes/init.php:396
+#: includes/init.php:409
+msgid "Black border"
+msgstr ""
+
+#: includes/init.php:127
+#: includes/init.php:306
+msgid "Black border New"
+msgstr ""
+
+#: includes/init.php:68
+#: includes/init.php:76
+#: includes/init.php:84
+#: includes/init.php:92
+#: includes/init.php:247
+#: includes/init.php:255
+#: includes/init.php:263
+#: includes/init.php:271
+msgid "Black/Border"
+msgstr ""
+
+#: includes/init.php:69
+#: includes/init.php:77
+#: includes/init.php:85
+#: includes/init.php:93
+#: includes/init.php:248
+#: includes/init.php:256
+#: includes/init.php:264
+#: includes/init.php:272
+msgid "Black/White"
+msgstr ""
+
+#: includes/init.php:688
+#: includes/init.php:689
+msgid "Blocks"
+msgstr ""
+
+#: includes/i18n.php:23
+msgid "Button"
+msgstr ""
+
+#: includes/i18n.php:54
+msgid "Categories"
+msgstr ""
+
+#: includes/i18n.php:74
+msgid "Category"
+msgstr ""
+
+#: includes/i18n.php:84
+msgid "Charracter limit"
+msgstr ""
+
+#: includes/templates/email-editor.php:280
+#: includes/templates/email-editor.php:317
+msgid "Clear"
+msgstr ""
+
+#: includes/init.php:103
+#: includes/init.php:116
+#: includes/init.php:138
+#: includes/init.php:151
+#: includes/init.php:164
+#: includes/init.php:177
+#: includes/init.php:189
+#: includes/init.php:202
+#: includes/init.php:215
+#: includes/init.php:228
+#: includes/init.php:282
+#: includes/init.php:295
+#: includes/init.php:317
+#: includes/init.php:330
+#: includes/init.php:343
+#: includes/init.php:356
+#: includes/init.php:368
+#: includes/init.php:381
+#: includes/init.php:394
+#: includes/init.php:407
+msgid "Color"
+msgstr ""
+
+#: includes/init.php:107
+#: includes/init.php:120
+#: includes/init.php:142
+#: includes/init.php:155
+#: includes/init.php:168
+#: includes/init.php:181
+#: includes/init.php:193
+#: includes/init.php:206
+#: includes/init.php:219
+#: includes/init.php:232
+#: includes/init.php:286
+#: includes/init.php:299
+#: includes/init.php:321
+#: includes/init.php:334
+#: includes/init.php:347
+#: includes/init.php:360
+#: includes/init.php:372
+#: includes/init.php:385
+#: includes/init.php:398
+#: includes/init.php:411
+msgid "Color - White"
+msgstr ""
+
+#: includes/init.php:129
+#: includes/init.php:308
+msgid "Color - White New"
+msgstr ""
+
+#: includes/init.php:125
+msgid "Color New"
+msgstr ""
+
+#: includes/init.php:106
+#: includes/init.php:119
+#: includes/init.php:141
+#: includes/init.php:154
+#: includes/init.php:167
+#: includes/init.php:180
+#: includes/init.php:192
+#: includes/init.php:205
+#: includes/init.php:218
+#: includes/init.php:231
+#: includes/init.php:285
+#: includes/init.php:298
+#: includes/init.php:320
+#: includes/init.php:333
+#: includes/init.php:346
+#: includes/init.php:359
+#: includes/init.php:371
+#: includes/init.php:384
+#: includes/init.php:397
+#: includes/init.php:410
+msgid "Color border"
+msgstr ""
+
+#: includes/init.php:128
+#: includes/init.php:307
+msgid "Color border New"
+msgstr ""
+
+#: includes/i18n.php:83
+msgid "Column"
+msgstr ""
+
+#: includes/i18n.php:99
+msgid "Column ratio"
+msgstr ""
+
+#: includes/templates/email-editor.php:14
+msgid "Components"
+msgstr ""
+
+#: includes/i18n.php:36
+msgid "Contact"
+msgstr ""
+
+#: includes/i18n.php:15
+msgid "Content"
+msgstr ""
+
+#: includes/email-builder.php:273
+msgid "Copy"
+msgstr ""
+
+#: includes/templates/email-editor.php:65
+msgid "Copy to draft"
+msgstr ""
+
+#: includes/compatible.php:43
+msgid "Correios Tracking Code"
+msgstr ""
+
+#: includes/i18n.php:34
+msgid "Coupon"
+msgstr ""
+
+#: includes/i18n.php:46
+msgid "Coupon amount"
+msgstr ""
+
+#: includes/i18n.php:41
+msgid "Coupon type"
+msgstr ""
+
+#: includes/i18n.php:78
+msgid "Cross sell"
+msgstr ""
+
+#: includes/templates/email-editor.php:16
+msgid "Custom CSS"
+msgstr ""
+
+#: includes/email-builder.php:488
+#: includes/email-builder.php:554
+#: includes/templates/email-type.php:32
+msgid "Customer"
+msgstr ""
+
+#: includes/i18n.php:103
+#: includes/utils.php:223
+msgid "Customer note"
+msgstr ""
+
+#: includes/email-builder.php:173
+msgid "Data"
+msgstr ""
+
+#: includes/email-builder.php:470
+msgid "Date"
+msgstr ""
+
+#: includes/i18n.php:64
+msgid "Default"
+msgstr ""
+
+#: includes/utils.php:205
+msgid "Default template"
+msgstr ""
+
+#: includes/system-status.php:129
+msgid "Dependencies"
+msgstr ""
+
+#: includes/templates/email-testing.php:67
+msgid "Desktop & mobile (width > 414px)"
+msgstr ""
+
+#: includes/templates/email-type.php:49
+msgid "Direction"
+msgstr ""
+
+#: includes/email-builder.php:619
+#: includes/init.php:100
+#: includes/init.php:113
+#: includes/init.php:135
+#: includes/init.php:148
+#: includes/init.php:161
+#: includes/init.php:174
+#: includes/init.php:186
+#: includes/init.php:199
+#: includes/init.php:212
+#: includes/init.php:225
+#: includes/init.php:279
+#: includes/init.php:292
+#: includes/init.php:314
+#: includes/init.php:327
+#: includes/init.php:340
+#: includes/init.php:353
+#: includes/init.php:365
+#: includes/init.php:378
+#: includes/init.php:391
+#: includes/init.php:404
+msgid "Disable"
+msgstr ""
+
+#: includes/system-status.php:190
+#: includes/system-status.php:191
+#: includes/system-status.php:192
+msgid "Disabled"
+msgstr ""
+
+#: includes/i18n.php:105
+msgid "Discount"
+msgstr ""
+
+#: includes/i18n.php:45
+msgid "Discount type"
+msgstr ""
+
+#: includes/i18n.php:39
+msgid "Divider"
+msgstr ""
+
+#: includes/i18n.php:94
+msgid "Do you want to change email template?"
+msgstr ""
+
+#: includes/utils.php:227
+msgid "Doe"
+msgstr ""
+
+#: includes/email-builder.php:503
+msgid "Duplicate"
+msgstr ""
+
+#: includes/i18n.php:71
+msgid "Edit"
+msgstr ""
+
+#: includes/email-builder.php:103
+msgid "Edit Email Templates"
+msgstr ""
+
+#: includes/templates/email-editor.php:166
+msgid "Edit column"
+msgstr ""
+
+#: includes/email-builder.php:609
+msgid "Edit with WC Email Template Customizer"
+msgstr ""
+
+#: includes/email-builder.php:612
+msgid "Edit with WC Email Template Customizer - Default template"
+msgstr ""
+
+#: includes/templates/email-editor.php:15
+msgid "Editor"
+msgstr ""
+
+#: includes/email-builder.php:638
+msgid "Email Template Customize"
+msgstr ""
+
+#: includes/system-status.php:128
+msgid "Email Template Customizer"
+msgstr ""
+
+#: includes/email-builder.php:98
+#: includes/email-builder.php:111
+msgid "Email Templates"
+msgstr ""
+
+#: includes/email-builder.php:466
+msgid "Email subject"
+msgstr ""
+
+#: includes/email-builder.php:149
+msgid "Email type"
+msgstr ""
+
+#: includes/email-builder.php:396
+msgid "Email was sent successfully"
+msgstr ""
+
+#: includes/email-builder.php:618
+#: includes/i18n.php:109
+msgid "Enable"
+msgstr ""
+
+#: includes/system-status.php:190
+#: includes/system-status.php:191
+#: includes/system-status.php:192
+msgid "Enabled"
+msgstr ""
+
+#: includes/system-status.php:94
+msgid "Environment and Email Template Customizer configuration used when diagnosing issues. Use the form below to email this report to VillaTheme support."
+msgstr ""
+
+#: includes/i18n.php:55
+msgid "Exclude categories"
+msgstr ""
+
+#: includes/i18n.php:90
+msgid "Exclude posts"
+msgstr ""
+
+#: includes/i18n.php:53
+msgid "Exclude products"
+msgstr ""
+
+#: includes/i18n.php:61
+msgid "Exclude sale items"
+msgstr ""
+
+#: includes/i18n.php:43
+msgid "Existing coupon"
+msgstr ""
+
+#: includes/templates/email-editor.php:50
+msgid "Exit to DashBoard"
+msgstr ""
+
+#: includes/i18n.php:50
+msgid "Expire after x days"
+msgstr ""
+
+#: includes/email-builder.php:272
+msgid "Export"
+msgstr ""
+
+#: includes/i18n.php:76
+msgid "Featured"
+msgstr ""
+
+#: includes/email-builder.php:544
+msgid "Filter by type"
+msgstr ""
+
+#: includes/i18n.php:48
+msgid "Fixed cart discount"
+msgstr ""
+
+#: includes/i18n.php:49
+msgid "Fixed product discount"
+msgstr ""
+
+#: includes/utils.php:253
+msgid "Flat rate"
+msgstr ""
+
+#: includes/i18n.php:111
+msgid "Font size(px)"
+msgstr ""
+
+#: includes/i18n.php:112
+msgid "Font weight"
+msgstr ""
+
+#: includes/templates/email-editor.php:582
+msgid "Free shipping"
+msgstr ""
+
+#: includes/system-status.php:276
+msgid "GD / Imagick"
+msgstr ""
+
+#: includes/i18n.php:44
+msgid "Generate coupon"
+msgstr ""
+
+#: includes/system-status.php:314
+msgid "HPOS (custom order tables)"
+msgstr ""
+
+#: includes/system-status.php:281
+msgid "HTTPS"
+msgstr ""
+
+#: includes/templates/email-editor.php:539
+msgid "Hi John, Just to let you know — we've received your order #859, and it is now being processed:"
+msgstr ""
+
+#: includes/system-status.php:195
+msgid "Home URL"
+msgstr ""
+
+#: includes/i18n.php:101
+msgid "Horizontal"
+msgstr ""
+
+#: includes/i18n.php:66
+msgid "Horizontal text"
+msgstr ""
+
+#: includes/i18n.php:22
+msgid "Image"
+msgstr ""
+
+#: includes/email-builder.php:271
+msgid "Import"
+msgstr ""
+
+#: includes/system-status.php:332
+msgid "Inactive (required)"
+msgstr ""
+
+#: includes/i18n.php:89
+msgid "Include posts"
+msgstr ""
+
+#: includes/i18n.php:60
+msgid "Individual use only"
+msgstr ""
+
+#: includes/email-builder.php:361
+#: includes/email-builder.php:590
+msgid "Invalid nonce."
+msgstr ""
+
+#: includes/system-status.php:109
+msgid "Issue description"
+msgstr ""
+
+#: includes/system-status.php:271
+msgid "JSON"
+msgstr ""
+
+#: includes/utils.php:225
+msgid "John"
+msgstr ""
+
+#: includes/utils.php:222
+msgid "John Doe"
+msgstr ""
+
+#: includes/system-status.php:203
+msgid "Language"
+msgstr ""
+
+#: includes/i18n.php:70
+msgid "Last column width"
+msgstr ""
+
+#: includes/i18n.php:14
+msgid "Layout"
+msgstr ""
+
+#: includes/templates/email-type.php:54
+msgid "Left to right"
+msgstr ""
+
+#: includes/i18n.php:57
+msgid "Limit usage to X items"
+msgstr ""
+
+#: includes/email-builder.php:390
+msgid "Mailing Error Found:"
+msgstr ""
+
+#: includes/i18n.php:82
+msgid "Max row"
+msgstr ""
+
+#: includes/i18n.php:52
+msgid "Maximum spend"
+msgstr ""
+
+#: includes/i18n.php:37
+msgid "Menu bar"
+msgstr ""
+
+#: includes/i18n.php:51
+msgid "Minimum spend"
+msgstr ""
+
+#: includes/templates/email-editor.php:72
+msgid "Move to trash"
+msgstr ""
+
+#: includes/system-status.php:202
+msgid "Multisite"
+msgstr ""
+
+#: includes/system-status.php:253
+msgid "MySQL version"
+msgstr ""
+
+#: includes/i18n.php:81
+msgid "Newest"
+msgstr ""
+
+#: includes/system-status.php:189
+#: includes/system-status.php:241
+#: includes/system-status.php:299
+msgid "No"
+msgstr ""
+
+#: includes/email-builder.php:106
+msgid "Not Found"
+msgstr ""
+
+#: includes/templates/email-rules.php:24
+msgid "Not apply to billing countries"
+msgstr ""
+
+#: includes/templates/email-rules.php:31
+msgid "Not apply to categories"
+msgstr ""
+
+#: includes/templates/email-rules.php:38
+msgid "Not apply to products"
+msgstr ""
+
+#: includes/email-builder.php:107
+msgid "Not found in Trash"
+msgstr ""
+
+#: includes/email-builder.php:469
+#: includes/email-builder.php:730
+msgid "Note"
+msgstr ""
+
+#: includes/i18n.php:75
+msgid "On sale"
+msgstr ""
+
+#: includes/i18n.php:113
+msgid "Options"
+msgstr ""
+
+#: includes/i18n.php:24
+msgid "Order detail"
+msgstr ""
+
+#: includes/i18n.php:96
+msgid "Order items"
+msgstr ""
+
+#: includes/utils.php:233
+msgid "Order note"
+msgstr ""
+
+#: includes/i18n.php:25
+msgid "Order subtotal"
+msgstr ""
+
+#: includes/i18n.php:26
+msgid "Order total"
+msgstr ""
+
+#: includes/email-render.php:944
+#: includes/templates/email-editor.php:642
+msgid "Other plugin information"
+msgstr ""
+
+#: includes/system-status.php:254
+msgid "PHP memory_limit"
+msgstr ""
+
+#: includes/system-status.php:249
+msgid "PHP version"
+msgstr ""
+
+#: includes/email-builder.php:99
+msgid "Parent Email"
+msgstr ""
+
+#: includes/system-status.php:350
+msgid "Parent theme"
+msgstr ""
+
+#: includes/templates/email-editor.php:163
+msgid "Paste"
+msgstr ""
+
+#: includes/templates/email-editor.php:586
+msgid "PayPal"
+msgstr ""
+
+#: includes/email-render.php:587
+#: includes/i18n.php:30
+msgid "Payment method"
+msgstr ""
+
+#: includes/templates/email-editor.php:585
+msgid "Payment method:"
+msgstr ""
+
+#: includes/utils.php:241
+msgid "Paypal"
+msgstr ""
+
+#: includes/i18n.php:47
+msgid "Percentage discount"
+msgstr ""
+
+#: includes/system-status.php:205
+msgid "Permalink structure"
+msgstr ""
+
+#: includes/email-builder.php:358
+#: includes/email-builder.php:587
+msgid "Permission denied."
+msgstr ""
+
+#: includes/system-status.php:310
+msgid "Plugin version (header)"
+msgstr ""
+
+#: includes/i18n.php:35
+msgid "Post"
+msgstr ""
+
+#: includes/i18n.php:92
+msgid "Post content"
+msgstr ""
+
+#: includes/i18n.php:93
+msgid "Post distance"
+msgstr ""
+
+#: includes/i18n.php:91
+msgid "Post title"
+msgstr ""
+
+#: includes/templates/email-testing.php:29
+#: includes/templates/email-testing.php:63
+msgid "Preview"
+msgstr ""
+
+#: includes/templates/email-testing.php:36
+msgid "Preview width device screen width < 414px"
+msgstr ""
+
+#: includes/templates/email-testing.php:32
+msgid "Preview width device screen width > 414px"
+msgstr ""
+
+#: includes/i18n.php:69
+#: includes/i18n.php:106
+#: includes/templates/email-editor.php:553
+#: includes/templates/order-items/pre-style-1.php:11
+#: includes/templates/order-items/style-1.php:10
+msgid "Price"
+msgstr ""
+
+#: includes/i18n.php:68
+#: includes/templates/email-editor.php:551
+#: includes/templates/order-items/pre-style-1.php:9
+#: includes/templates/order-items/style-1.php:8
+msgid "Product"
+msgstr ""
+
+#: includes/i18n.php:87
+msgid "Product distance"
+msgstr ""
+
+#: includes/i18n.php:86
+#: includes/templates/email-editor.php:561
+msgid "Product name"
+msgstr ""
+
+#: includes/i18n.php:85
+msgid "Product type"
+msgstr ""
+
+#: includes/i18n.php:33
+msgid "Products"
+msgstr ""
+
+#: includes/templates/email-editor.php:79
+#: includes/templates/email-editor.php:81
+msgid "Publish"
+msgstr ""
+
+#: includes/system-status.php:312
+msgid "Published email templates"
+msgstr ""
+
+#: includes/i18n.php:67
+#: includes/i18n.php:107
+#: includes/templates/email-editor.php:552
+#: includes/templates/order-items/pre-style-1.php:10
+#: includes/templates/order-items/style-1.php:9
+msgid "Quantity"
+msgstr ""
+
+#: includes/email-builder.php:468
+msgid "Recipient"
+msgstr ""
+
+#: includes/i18n.php:97
+msgid "Refunded fully"
+msgstr ""
+
+#: includes/i18n.php:98
+msgid "Refunded partial"
+msgstr ""
+
+#: includes/i18n.php:73
+msgid "Related"
+msgstr ""
+
+#: includes/i18n.php:114
+msgid "Remove product link"
+msgstr ""
+
+#: includes/init.php:696
+#: includes/init.php:697
+msgid "Report"
+msgstr ""
+
+#: includes/system-status.php:98
+msgid "Request support"
+msgstr ""
+
+#: includes/templates/email-type.php:55
+msgid "Right to left"
+msgstr ""
+
+#: includes/email-builder.php:161
+msgid "Rules"
+msgstr ""
+
+#: includes/system-status.php:311
+msgid "Runtime version constant"
+msgstr ""
+
+#: includes/i18n.php:13
+msgid "Sample"
+msgstr ""
+
+#: includes/templates/email-editor.php:98
+msgid "Save Draft"
+msgstr ""
+
+#: includes/email-builder.php:105
+msgid "Search Email Templates"
+msgstr ""
+
+#: includes/templates/email-editor.php:22
+msgid "Search element"
+msgstr ""
+
+#: includes/i18n.php:95
+msgid "Select"
+msgstr ""
+
+#: includes/i18n.php:42
+msgid "Select coupon"
+msgstr ""
+
+#: includes/i18n.php:16
+msgid "Select email type"
+msgstr ""
+
+#: includes/templates/email-editor.php:118
+msgid "Select layout"
+msgstr ""
+
+#: includes/templates/email-testing.php:8
+msgid "Select order"
+msgstr ""
+
+#: includes/system-status.php:77
+msgid "Send a full system status report and your issue description to VillaTheme support (support@villatheme.com)?"
+msgstr ""
+
+#: includes/system-status.php:76
+#: includes/system-status.php:119
+msgid "Send support request"
+msgstr ""
+
+#: includes/templates/email-testing.php:51
+#: includes/templates/email-testing.php:75
+msgid "Send test email"
+msgstr ""
+
+#: includes/templates/email-testing.php:47
+msgid "Send to"
+msgstr ""
+
+#: includes/system-status.php:75
+msgid "Sending report…"
+msgstr ""
+
+#: includes/system-status.php:103
+msgid "Sends the full status report below to %s. Describe the problem so support can reproduce it."
+msgstr ""
+
+#: includes/system-status.php:127
+msgid "Server"
+msgstr ""
+
+#: includes/system-status.php:245
+msgid "Server software"
+msgstr ""
+
+#: includes/email-builder.php:169
+msgid "Set class/id per layout/component"
+msgstr ""
+
+#: email-template-customizer-for-woo.php:133
+msgid "Settings"
+msgstr ""
+
+#: includes/i18n.php:27
+msgid "Shipping"
+msgstr ""
+
+#: includes/i18n.php:32
+#: includes/templates/email-editor.php:618
+msgid "Shipping address"
+msgstr ""
+
+#: includes/email-render.php:567
+#: includes/i18n.php:29
+msgid "Shipping method"
+msgstr ""
+
+#: includes/templates/email-editor.php:581
+msgid "Shipping:"
+msgstr ""
+
+#: includes/i18n.php:110
+msgid "Show SKU"
+msgstr ""
+
+#: includes/system-status.php:196
+msgid "Site URL"
+msgstr ""
+
+#: includes/i18n.php:38
+msgid "Social"
+msgstr ""
+
+#: includes/i18n.php:102
+msgid "Socials"
+msgstr ""
+
+#: includes/i18n.php:40
+msgid "Spacer"
+msgstr ""
+
+#: includes/i18n.php:72
+msgid "Style"
+msgstr ""
+
+#: includes/i18n.php:104
+#: includes/templates/email-rules.php:7
+msgid "Subtotal"
+msgstr ""
+
+#: includes/templates/email-editor.php:573
+msgid "Subtotal:"
+msgstr ""
+
+#: includes/system-status.php:165
+msgid "Support request sent to %s."
+msgstr ""
+
+#: includes/system-status.php:37
+#: includes/system-status.php:38
+#: includes/system-status.php:92
+msgid "System Status"
+msgstr ""
+
+#: includes/i18n.php:62
+msgid "Template"
+msgstr ""
+
+#: includes/email-builder.php:153
+msgid "Testing"
+msgstr ""
+
+#: includes/i18n.php:21
+msgid "Text"
+msgstr ""
+
+#: includes/email-render.php:994
+#: includes/templates/email-editor.php:634
+msgid "Thank you for your order"
+msgstr ""
+
+#: includes/templates/email-editor.php:635
+msgid "The heading of original email will be transferred here"
+msgstr ""
+
+#: includes/email-samples.php:25
+msgid "This template will be used in the case of none detected template and the subject will be get from original email"
+msgstr ""
+
+#: includes/system-status.php:212
+msgid "Timezone"
+msgstr ""
+
+#: includes/email-builder.php:731
+msgid "To display the content of the 3rd plugins (Checkout Field Editor, Flexible Checkout Fields,...), drag and drop the WC Hook element to the position which you want to display it in email template."
+msgstr ""
+
+#: includes/templates/email-editor.php:55
+msgid "Toggle admin menu"
+msgstr ""
+
+#: includes/email-render.php:526
+#: includes/i18n.php:28
+msgid "Total"
+msgstr ""
+
+#: includes/templates/email-editor.php:589
+msgid "Total:"
+msgstr ""
+
+#: includes/i18n.php:63
+msgid "Translate text"
+msgstr ""
+
+#: includes/email-builder.php:467
+msgid "Type"
+msgstr ""
+
+#: includes/system-status.php:78
+msgid "Unable to send the report. Please try again."
+msgstr ""
+
+#: includes/system-status.php:140
+msgid "Unauthorized."
+msgstr ""
+
+#: includes/functions.php:120
+msgid "Unlock this feature"
+msgstr ""
+
+#: includes/i18n.php:77
+msgid "Up sell"
+msgstr ""
+
+#: includes/templates/email-editor.php:85
+#: includes/templates/email-editor.php:86
+msgid "Update"
+msgstr ""
+
+#: includes/email-builder.php:104
+msgid "Update Email Templates"
+msgstr ""
+
+#: includes/i18n.php:56
+msgid "Usage limit per coupon"
+msgstr ""
+
+#: includes/i18n.php:58
+msgid "Usage limit per user"
+msgstr ""
+
+#: includes/templates/email-testing.php:42
+msgid "Using the real title"
+msgstr ""
+
+#: includes/i18n.php:100
+msgid "Vertical"
+msgstr ""
+
+#: includes/i18n.php:65
+msgid "Vertical text"
+msgstr ""
+
+#: includes/email-builder.php:733
+msgid "View detail in document."
+msgstr ""
+
+#: includes/templates/email-testing.php:71
+msgid "View mobile version (width < 414px)"
+msgstr ""
+
+#: includes/system-status.php:211
+msgid "WP-Cron"
+msgstr ""
+
+#: includes/system-status.php:209
+msgid "WP_DEBUG"
+msgstr ""
+
+#: includes/system-status.php:210
+msgid "WP_DEBUG_LOG"
+msgstr ""
+
+#: includes/system-status.php:255
+msgid "WP_MEMORY_LIMIT"
+msgstr ""
+
+#: includes/system-status.php:115
+msgid "What went wrong? Steps to reproduce, expected vs actual, screenshots URL if any…"
+msgstr ""
+
+#: includes/init.php:66
+#: includes/init.php:74
+#: includes/init.php:82
+#: includes/init.php:90
+#: includes/init.php:102
+#: includes/init.php:115
+#: includes/init.php:137
+#: includes/init.php:150
+#: includes/init.php:163
+#: includes/init.php:176
+#: includes/init.php:188
+#: includes/init.php:201
+#: includes/init.php:214
+#: includes/init.php:227
+#: includes/init.php:245
+#: includes/init.php:253
+#: includes/init.php:261
+#: includes/init.php:269
+#: includes/init.php:281
+#: includes/init.php:294
+#: includes/init.php:316
+#: includes/init.php:329
+#: includes/init.php:342
+#: includes/init.php:355
+#: includes/init.php:367
+#: includes/init.php:380
+#: includes/init.php:393
+#: includes/init.php:406
+msgid "White"
+msgstr ""
+
+#: includes/init.php:109
+#: includes/init.php:122
+#: includes/init.php:144
+#: includes/init.php:157
+#: includes/init.php:170
+#: includes/init.php:183
+#: includes/init.php:195
+#: includes/init.php:208
+#: includes/init.php:221
+#: includes/init.php:234
+#: includes/init.php:288
+#: includes/init.php:301
+#: includes/init.php:323
+#: includes/init.php:336
+#: includes/init.php:349
+#: includes/init.php:362
+#: includes/init.php:374
+#: includes/init.php:387
+#: includes/init.php:400
+#: includes/init.php:413
+msgid "White - Color"
+msgstr ""
+
+#: includes/init.php:131
+#: includes/init.php:310
+msgid "White - Color New"
+msgstr ""
+
+#: includes/init.php:124
+#: includes/init.php:303
+msgid "White New"
+msgstr ""
+
+#: includes/init.php:104
+#: includes/init.php:117
+#: includes/init.php:139
+#: includes/init.php:152
+#: includes/init.php:165
+#: includes/init.php:178
+#: includes/init.php:190
+#: includes/init.php:203
+#: includes/init.php:216
+#: includes/init.php:229
+#: includes/init.php:283
+#: includes/init.php:296
+#: includes/init.php:318
+#: includes/init.php:331
+#: includes/init.php:344
+#: includes/init.php:357
+#: includes/init.php:369
+#: includes/init.php:382
+#: includes/init.php:395
+#: includes/init.php:408
+msgid "White border"
+msgstr ""
+
+#: includes/init.php:126
+#: includes/init.php:305
+msgid "White border New"
+msgstr ""
+
+#: includes/init.php:70
+#: includes/init.php:78
+#: includes/init.php:86
+#: includes/init.php:94
+#: includes/init.php:249
+#: includes/init.php:257
+#: includes/init.php:265
+#: includes/init.php:273
+msgid "White/Black"
+msgstr ""
+
+#: includes/init.php:67
+#: includes/init.php:75
+#: includes/init.php:83
+#: includes/init.php:91
+#: includes/init.php:246
+#: includes/init.php:254
+#: includes/init.php:262
+#: includes/init.php:270
+msgid "White/Border"
+msgstr ""
+
+#: includes/system-status.php:331
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/email-builder.php:382
+msgid "WooCommerce Email Customizer test email template"
+msgstr ""
+
+#: includes/system-status.php:126
+msgid "WordPress"
+msgstr ""
+
+#: includes/system-status.php:198
+msgid "WordPress version"
+msgstr ""
+
+#: includes/system-status.php:189
+#: includes/system-status.php:240
+#: includes/system-status.php:298
+msgid "Yes"
+msgstr ""
+
+#: includes/templates/email-editor.php:542
+msgid "[Order #123]"
+msgstr ""
+
+#: includes/system-status.php:261
+msgid "cURL"
+msgstr ""
+
+#: includes/utils.php:194
+msgid "full"
+msgstr ""
+
+#: includes/system-status.php:256
+msgid "max_execution_time"
+msgstr ""
+
+#: includes/system-status.php:257
+msgid "max_input_vars"
+msgstr ""
+
+#: includes/system-status.php:266
+msgid "mbstring"
+msgstr ""
+
+#: includes/utils.php:198
+msgid "paid"
+msgstr ""
+
+#: includes/utils.php:193
+msgid "partial"
+msgstr ""
+
+#: includes/utils.php:197
+msgid "pending"
+msgstr ""
+
+#: includes/system-status.php:258
+msgid "post_max_size"
+msgstr ""
+
+#: includes/system-status.php:259
+msgid "upload_max_filesize"
+msgstr ""
+
+#: includes/system-status.php:471
+msgid "wp_mail() failed. Check your site mail configuration."
+msgstr ""
+
+#: includes/system-status.php:286
+msgid "wp_remote_get available"
+msgstr ""
+
+#: includes/email-builder.php:96
+msgctxt "Post Type General Name"
+msgid "Email Templates"
+msgstr ""
+
+#: includes/email-builder.php:97
+msgctxt "Post Type Singular Name"
+msgid "Email Templates"
+msgstr ""
+

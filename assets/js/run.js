@@ -55,9 +55,9 @@ jQuery(document).ready(function ($) {
             key = 'border-radius';
         }
 
-        if (['border-top-width', 'border-left-width', 'border-bottom-width', 'border-right-width'].includes(key)) {
-            key = 'border-width';
-        }
+        // if (['border-top-width', 'border-left-width', 'border-bottom-width', 'border-right-width'].includes(key)) {
+        //     key = 'border-width';
+        // }
 
         return key;
     };
@@ -209,9 +209,17 @@ jQuery(document).ready(function ($) {
     });
 
     function viWecPreview() {
-        let data = {action: 'viwec_preview_template', nonce: viWecParams.nonce, data: getEmailStructure(), order_id: $('.viwec-order-id-test').val()};
-        let button = $(this);
-        let modal = $('.vi-ui.modal');
+        let data = {
+                action: 'viwec_preview_template',
+                nonce: viWecParams.nonce,
+                data: getEmailStructure(),
+                order_id: $('.viwec-order-id-test').val(),
+                direction: $('.viwec-settings-direction').val(),
+                custom_css: $('#viwec-custom-css textarea').val(),
+                email_type: $('.viwec-set-email-type').val()
+            },
+            button = $(this),
+            modal = $('.vi-ui.modal');
 
         if (viWecChange === false) {
             modal.modal('show');
@@ -275,7 +283,10 @@ jQuery(document).ready(function ($) {
             nonce: viWecParams.nonce,
             data: getEmailStructure(),
             order_id: $('.viwec-order-id-test').val(),
-            email: email
+            email: email,
+            direction: $('.viwec-settings-direction').val(),
+            custom_css: $('#viwec-custom-css textarea').val(),
+            email_type: $('.viwec-set-email-type').val()
         };
         $.ajax({
             url: viWecParams.ajaxUrl,
@@ -286,14 +297,8 @@ jQuery(document).ready(function ($) {
                 button.addClass('loading').unbind();
             },
             success: function (res) {
-                let resultNotice = $('.viwec-send-test-email-result');
-                res.success ? resultNotice.html(`<span class="viwec-success">${res.data}</span>`) : resultNotice.html(`<span class="viwec-error">${res.data}</span>`);
-                setTimeout(function () {
-                    $('.viwec-send-test-email-result').html('');
-                }, 3000);
-            },
-            error: function (res) {
-                console.log(res);
+                let color = res.success ? '#00DA00' : 'red';
+                viWecNoticeBox(res.data, color);
             },
             complete: function () {
                 button.removeClass('loading').bind('click', viWecSendTestEmail);
@@ -428,9 +433,9 @@ jQuery(document).ready(function ($) {
             let a = $(li[i]).find('.viwec-ctrl-title');
             let txtValue = a.text();
             if (txtValue.toUpperCase().indexOf(keyword) > -1) {
-                $(li[i]).show()
+                $(li[i]).show();
             } else {
-                $(li[i]).hide()
+                $(li[i]).hide();
             }
         }
     });
@@ -444,6 +449,7 @@ jQuery(document).ready(function ($) {
             this.hideRules(emailTypeSelect.val());
             this.hideElements(emailTypeSelect.val());
             this.addNewTemplate();
+            this.direction();
         },
 
         setupPage() {
@@ -488,7 +494,7 @@ jQuery(document).ready(function ($) {
                     url: ajaxurl,
                     type: 'post',
                     dataType: 'json',
-                    data: {action: 'viwec_change_admin_bar_stt'},
+                    data: {action: 'viwec_change_admin_bar_stt', nonce: viWecParams.nonce},
                 });
             });
 
@@ -533,26 +539,39 @@ jQuery(document).ready(function ($) {
         },
 
         hideRules(type) {
-            let rules = $('#viwec-email-rules');
+            let rules = $('#viwec-box-rule');
             rules.show();
             rules.find('.viwec-setting-row').show();
             let args = viWecParams.hide_rule || '';
             let list = args[type] || '';
             if (!list) return;
-            if (list.length === 4) rules.hide();
+            if (list.length === 8) rules.hide();
             for (let el of list) {
                 rules.find(`.viwec-setting-row[data-attr=${el}]`).hide();
             }
         },
 
         hideElements(type) {
-            $('#viwec-components-list .viwec-control-btn').parent().show();
-            let args = viWecParams.hide_element || '';
+            let args = viWecParams.accept_elements || '';
             let list = args[type] || '';
-            if (!list) return;
-            for (let el of list) {
-                $(`#viwec-components-list .viwec-control-btn[data-type='${el}']`).parent().hide();
+
+            if (!list) {
+                $('#viwec-components-list .viwec-control-btn').parent().removeClass('viwec-hidden');
+            } else {
+                $('#viwec-components-list .viwec-control-btn').parent().addClass('viwec-hidden');
+
+                for (let el of list) {
+                    $(`#viwec-components-list .viwec-control-btn[data-type='${el}']`).parent().removeClass('viwec-hidden');
+                }
             }
+        },
+        direction() {
+            $('.viwec-settings-direction').on('change', function () {
+                let dir = $(this).val();
+                let editor = $('#viwec-email-editor-content');
+                editor.removeClass('viwec-direction-rtl viwec-direction-ltr');
+                editor.addClass('viwec-direction-' + dir);
+            });
         }
     };
 

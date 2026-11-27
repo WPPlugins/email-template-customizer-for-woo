@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Utils {
 
 	protected static $instance = null;
+
 	public static $email_ids;
 
 	private function __construct() {
@@ -15,12 +16,11 @@ class Utils {
 
 	public static function init() {
 		if ( null == self::$instance ) {
-			self::$instance = new self;
+			self::$instance = new self();
 		}
 
 		return self::$instance;
 	}
-
 
 	public static function enqueue_admin_script_libs( $enqueue_list = [], $depend = [] ) {
 		self::enqueue_admin_scripts( $enqueue_list, $depend, true );
@@ -31,7 +31,45 @@ class Utils {
 			$path   = $libs ? VIWEC_JS . 'libs/' : VIWEC_JS;
 			$suffix = $libs ? '.min' : '';
 			foreach ( $enqueue_list as $script ) {
-				wp_enqueue_script( VIWEC_SLUG . '-' . $script, $path . $script . $suffix . '.js', $depend, VIWEC_VER );
+				wp_enqueue_script( VIWEC_SLUG . '-' . $script, $path . $script . $suffix . '.js', $depend, VIWEC_VER,false );
+			}
+			/*Compatible plugin revolution slider*/
+			if ( class_exists( 'RevSliderGlobals' ) ) {
+				wp_dequeue_script( 'jquery-ui-accordion' );
+			}
+
+			/*Compatible Gioia theme by Elated Themes && Onea Themes  by Elated*/
+			if ( function_exists( 'gioia_elated_admin_scripts_init' ) || function_exists( 'onea_elated_admin_scripts_init' ) ) {
+				wp_dequeue_script( 'bootstrap' );
+				wp_dequeue_script( 'bootstrap-select' );
+				wp_dequeue_script( 'select2' );
+				wp_dequeue_script( 'eltdf-ui-admin' );
+			}
+			if ( function_exists( 'gioia_elated_tax_add_script' ) ) {
+				wp_dequeue_script( 'eltdf-tax-js' );
+			}
+			if ( function_exists( 'gioia_elated_user_add_script' ) ) {
+				wp_dequeue_script( 'eltdf-user-js' );
+			}
+			if ( function_exists( 'gioia_elated_enqueue_admin_scripts' ) || function_exists( 'gioia_elated_enqueue_widgets_admin_script' ) || function_exists( 'gioia_elated_enqueue_meta_box_scripts' ) ) {
+				wp_dequeue_script( 'eltdf-dependence' );
+			}
+
+			/*Compatible SUMO Discount plugin by Fantastic Plugins*/
+			if ( class_exists( 'FP_SD_Admin_Assets' ) ) {
+				wp_dequeue_script( 'admin-rule' );
+				wp_dequeue_script( 'jquery-ui-accordion' );
+			}
+			/*Compatible Adorn theme By Edge-Themes*/
+			if ( class_exists( 'EdgeSkin' ) ) {
+				wp_dequeue_script( 'edge-dependence' );
+				wp_dequeue_script( 'edge-ui-admin' );
+				wp_dequeue_script( 'edge-bootstrap-select' );
+				wp_dequeue_script( 'ejquery.nouislider.min' );
+				wp_dequeue_script( 'bootstrap.min' );
+				wp_dequeue_script( 'jquery-ui-tabs' );
+				wp_dequeue_script( 'jquery-ui-accordion' );
+				wp_dequeue_script( 'adorn_edge_modules' );
 			}
 		}
 	}
@@ -110,20 +148,55 @@ class Utils {
 
 	public static function get_email_ids() {
 		if ( ! self::$email_ids ) {
+			$wc_path = str_replace( [ '\\', '/' ], [ '\\\\', '\/' ], WC()->plugin_path() . '/templates/' );
+
 			$emails    = wc()->mailer()->get_emails();
 			$email_ids = [];
+
 			if ( is_array( $emails ) && ! empty( $emails ) ) {
+				$accept_emails = [ $wc_path ];
+				if ( class_exists( 'WC_Correios' ) ) {
+					$accept_emails[] = 'correios_tracking';
+				}
+				$accept_emails = [
+					'new_order',
+					'cancelled_order',
+					'failed_order',
+					'customer_cancelled_order',
+					'customer_failed_order',
+					'customer_on_hold_order',
+					'customer_processing_order',
+					'customer_completed_order',
+					'customer_refunded_order',
+					'customer_invoice',
+					'customer_note',
+					'customer_reset_password',
+					'customer_new_account',
+					'customer_new_account_activation',
+					'customer_verify_email'
+				];
+				$accept_emails = apply_filters( 'viwec_accept_email_type', $accept_emails );
+
+				/*	$accept_emails = implode( '|', $accept_emails );*/
 
 				foreach ( $emails as $email ) {
-					if ( strpos( $email->template_base, 'woocommerce/templates' ) !== false ) {
+					/*Remove all template email create by WooCommerce Germanized*/
+					/*if ( isset( $email->helper ) ) {
+						continue;
+					}*/
+					if ( in_array( (string) $email->id, $accept_emails ) ) {
 						$email_ids[ $email->id ] = $email->title;
 					}
 				}
 
-				$email_ids['customer_partially_refunded_order'] = $email_ids['customer_refunded_order'] . ' (' . esc_html__( 'partial', 'viwec-email-template-customizer' ) . ')';
-				$email_ids['customer_refunded_order']           = $email_ids['customer_refunded_order'] . ' (' . esc_html__( 'full', 'viwec-email-template-customizer' ) . ')';
-				$email_ids['customer_invoice_pending']          = $email_ids['customer_invoice'] . ' (' . esc_html__( 'pending', 'viwec-email-template-customizer' ) . ')';
-				$email_ids['customer_invoice']                  = $email_ids['customer_invoice'] . ' (' . esc_html__( 'paid', 'viwec-email-template-customizer' ) . ')';
+				if ( isset( $email_ids['customer_refunded_order'] ) ) {
+					$email_ids['customer_partially_refunded_order'] = $email_ids['customer_refunded_order'] . ' (' . esc_html__( 'partial', 'viwec-email-template-customizer' ) . ')';
+					$email_ids['customer_refunded_order']           = $email_ids['customer_refunded_order'] . ' (' . esc_html__( 'full', 'viwec-email-template-customizer' ) . ')';
+				}
+				if ( isset( $email_ids['customer_invoice'] ) ) {
+					$email_ids['customer_invoice_pending'] = $email_ids['customer_invoice'] . ' (' . esc_html__( 'pending', 'viwec-email-template-customizer' ) . ')';
+					$email_ids['customer_invoice']         = $email_ids['customer_invoice'] . ' (' . esc_html__( 'paid', 'viwec-email-template-customizer' ) . ')';
+				}
 			}
 
 			asort( $email_ids );
@@ -139,38 +212,51 @@ class Utils {
 	}
 
 	public static function shortcodes() {
-		$date_format = wc_date_format();
+		$date_format   = wc_date_format();
+		$myaccount_url = wc_get_page_permalink( 'myaccount' );
 
 		return [
-			'{admin_email}'          => get_bloginfo( 'admin_email' ),
-			'{checkout_url}'         => wc_get_checkout_url(),
-			'{customer_name}'        => esc_html__( 'John Doe', 'viwec-email-template-customizer' ),
-			'{customer_note}'        => esc_html__( 'Customer note', 'viwec-email-template-customizer' ),
-			'{coupon_expire_date}'   => date_i18n( $date_format, current_time( 'U' ) + MONTH_IN_SECONDS ),
-			'{first_name}'           => esc_html__( 'John', 'viwec-email-template-customizer' ),
-			'{home_url}'             => home_url(),
-			'{last_name}'            => esc_html__( 'Doe', 'viwec-email-template-customizer' ),
-			'{myaccount_url}'        => wc_get_page_permalink( 'myaccount' ),
-			'{order_date}'           => date_i18n( $date_format, current_time( 'U' ) ),
-			'{order_discount}'       => wc_price( 5 ),
-			'{order_fully_refund}'   => wc_price( 0 ),
-			'{order_note}'           => esc_html__( 'Order note', 'viwec-email-template-customizer' ),
-			'{order_number}'         => 2158,
-			'{order_partial_refund}' => wc_price( 0 ),
-			'{order_received_url}'   => wc_get_endpoint_url( 'order-received', 2158, wc_get_checkout_url() ),
-			'{order_shipping}'       => wc_price( 10 ),
-			'{order_subtotal}'       => wc_price( 50 ),
-			'{order_total}'          => wc_price( 55 ),
-			'{order_tax}'            => wc_price( 5 ),
-			'{payment_method}'       => esc_html__( 'Paypal', 'viwec-email-template-customizer' ),
-			'{payment_url}'          => wc_get_endpoint_url( 'order-pay', 2158, wc_get_checkout_url() ) . '?pay_for_order=true&key=wc_order_6D6P8tQ0N',
-			'{reset_password_url}'   => wc_get_endpoint_url( 'lost-password/?key=N52psnY51Inm0yE3OdxL', '', wc_get_page_permalink( 'myaccount' ) ),
-			'{site_title}'           => get_bloginfo( 'name' ),
-			'{shipping_method}'      => esc_html__( 'Flat rate', 'viwec-email-template-customizer' ),
-			'{shop_url}'             => wc_get_endpoint_url( 'shop' ),
-			'{user_login}'           => 'johndoe',
-			'{user_password}'        => 'KG&Q#ToW&kLq0owvLWq4Ck',
-			'{user_email}'           => 'johndoe@domain.com',
+			'{admin_email}'           => get_bloginfo( 'admin_email' ),
+			'{from_email}'            => sanitize_email( get_option( 'woocommerce_email_from_address' ) ),
+			'{checkout_url}'          => wc_get_checkout_url(),
+			'{customer_name}'         => esc_html__( 'John Doe', 'viwec-email-template-customizer' ),
+			'{customer_note}'         => esc_html__( 'Customer note', 'viwec-email-template-customizer' ),
+			'{coupon_expire_date}'    => date_i18n( $date_format, current_time( 'U' ) + MONTH_IN_SECONDS ),
+			'{first_name}'            => esc_html__( 'John', 'viwec-email-template-customizer' ),
+			'{home_url}'              => home_url(),
+			'{last_name}'             => esc_html__( 'Doe', 'viwec-email-template-customizer' ),
+			'{myaccount_url}'         => wc_get_page_permalink( 'myaccount' ),
+			'{order_date_time}'            => date_i18n( $date_format.' '.wc_time_format(), current_time( 'U' ) ),
+			'{order_date}'            => date_i18n( $date_format, current_time( 'U' ) ),
+			'{order_discount}'        => wc_price( 5 ),
+			'{order_fully_refund}'    => wc_price( 0 ),
+			'{order_note}'            => esc_html__( 'Order note', 'viwec-email-template-customizer' ),
+			'{order_number}'          => 2158,
+			'{order_partial_refund}'  => wc_price( 0 ),
+			'{order_received_url}'    => wc_get_endpoint_url( 'order-received', 2158, wc_get_checkout_url() ),
+			'{order_shipping}'        => wc_price( 10 ),
+			'{order_subtotal}'        => wc_price( 50 ),
+			'{order_total}'           => wc_price( 55 ),
+			'{order_tax}'             => wc_price( 5 ),
+			'{payment_method}'        => esc_html__( 'Paypal', 'viwec-email-template-customizer' ),
+			'{payment_url}'           => wc_get_endpoint_url( 'order-pay', 2158, wc_get_checkout_url() ) . '?pay_for_order=true&key=wc_order_6D6P8tQ0N',
+			'{set_password_url}'      => wc_get_endpoint_url( 'lost-password', '?action=newaccount&key=N52psnY51Inm0yE3OdxL&login=johndoe', wc_get_page_permalink( 'myaccount' ) ),
+			'{reset_password_url}'    => wc_get_endpoint_url( 'lost-password', '?key=N52psnY51Inm0yE3OdxL', wc_get_page_permalink( 'myaccount' ) ),
+			'{verify_url}'            => add_query_arg(
+				[
+					'wc_verify_email_key'  => 'sample',
+					'wc_verify_email_user' => '1',
+				],
+				$myaccount_url
+			),
+			'{site_title}'            => get_bloginfo( 'name' ),
+			'{shipping_method}'       => esc_html__( 'Flat rate', 'viwec-email-template-customizer' ),
+			'{shop_url}'              => wc_get_endpoint_url( 'shop' ),
+			'{user_login}'            => 'johndoe',
+			'{user_password}'         => 'KG&Q#ToW&kLq0owvLWq4Ck',
+			'{user_email}'            => 'johndoe@domain.com',
+			'{current_year}'          => date_i18n( 'Y', current_time( 'U' ) ),
+			'{dokan_activation_link}' => $myaccount_url ?? '',
 		];
 	}
 
@@ -189,8 +275,25 @@ class Utils {
 		return $r;
 	}
 
-	public static function get_hide_elements_data() {
-		$pattern = [
+	public static function get_accept_elements_data() {
+		$basic_elements = apply_filters( 'viwec_register_element_for_all_email_type', [
+			'layout/grid1cols',
+			'layout/grid2cols',
+			'layout/grid3cols',
+			'layout/grid4cols',
+			'html/text',
+			'html/image',
+			'html/button',
+			'html/suggest_product',
+			'html/post',
+			'html/contact',
+			'html/menu',
+			'html/social',
+			'html/divider',
+			'html/spacer',
+		] );
+
+		$has_order_elements = [
 			'html/order_detail',
 			'html/order_subtotal',
 			'html/order_total',
@@ -200,28 +303,50 @@ class Utils {
 			'html/billing_address',
 			'html/shipping_address',
 			'html/wc_hook',
+			'html/coupon',
 		];
 
-		$r = [ 'default' => $pattern, ];
+		$emails = [
+			'default'                           => [ 'html/coupon', 'html/recover_heading', 'html/recover_content' ],
+			'customer_new_account'              => [ 'html/coupon', ],
+			'customer_verify_email'             => [ 'html/coupon', ],
+			'customer_reset_password'           => [ 'html/coupon', ],
+			'new_order'                         => $has_order_elements,
+			'cancelled_order'                   => $has_order_elements,
+			'failed_order'                      => $has_order_elements,
+			'customer_failed_order'          => $has_order_elements,
+			'customer_cancelled_order'          => $has_order_elements,
+			'customer_completed_order'          => $has_order_elements,
+			'customer_invoice'                  => $has_order_elements,
+			'customer_invoice_pending'          => $has_order_elements,
+			'customer_note'                     => $has_order_elements,
+			'customer_on_hold_order'            => $has_order_elements,
+			'customer_processing_order'         => $has_order_elements,
+			'customer_refunded_order'           => $has_order_elements,
+			'customer_partially_refunded_order' => $has_order_elements,
+		];
+
+		foreach ( $emails as $type => $el ) {
+			$emails[ $type ] = array_merge( $basic_elements, $el );
+		}
 
 		$register_email_type = self::register_3rd_email_type();
 		if ( ! empty( $register_email_type ) && is_array( $register_email_type ) ) {
 			foreach ( $register_email_type as $id => $data ) {
-				if ( empty( $data['hide_elements'] ) ) {
-					continue;
-				}
-				$r[ $id ] = $data['hide_elements'];
+				$accept        = empty( $data['accept_elements'] ) ? [] : $data['accept_elements'];
+				$emails[ $id ] = array_merge( $basic_elements, $accept );
 			}
 		}
 
-		return $r;
+		return $emails;
 	}
 
 	public static function get_hide_rules_data() {
 		$r = [
 			'default'                 => [ 'min_order', 'max_order', 'category', 'country' ],
 			'customer_new_account'    => [ 'min_order', 'max_order', 'category' ],
-			'customer_reset_password' => [ 'min_order', 'max_order', 'category' ]
+			'customer_verify_email'   => [ 'min_order', 'max_order', 'category' ],
+			'customer_reset_password' => [ 'min_order', 'max_order', 'category', 'country' ]
 		];
 
 		$register_email_type = self::register_3rd_email_type();
@@ -351,18 +476,21 @@ class Utils {
 		$checkout_url  = wc_get_checkout_url();
 
 		return [
-			'{admin_email}'   => get_option( 'admin_email' ),
-			'{site_title}'    => get_bloginfo( 'name' ),
-			'{site_url}'      => site_url(),
-			'{home_url}'      => home_url(),
-			'{shop_url}'      => $shop_url ? $shop_url : home_url(),
-			'{myaccount_url}' => $myaccount_url ? $myaccount_url : home_url(),
-			'{checkout_url}'  => $checkout_url ? $checkout_url : home_url(),
+			'{admin_email}'           => get_option( 'admin_email' ),
+			'{from_email}'            => sanitize_email( get_option( 'woocommerce_email_from_address' ) ),
+			'{site_title}'            => get_bloginfo( 'name' ),
+			'{site_url}'              => site_url(),
+			'{home_url}'              => home_url(),
+			'{shop_url}'              => $shop_url ? $shop_url : home_url(),
+			'{myaccount_url}'         => $myaccount_url ? $myaccount_url : home_url(),
+			'{checkout_url}'          => $checkout_url ? $checkout_url : home_url(),
+			'{dokan_activation_link}' => $myaccount_url ?? '',
 
 			'{order_number}'         => '',
 			'{customer_name}'        => '',
 			'{first_name}'           => '',
 			'{last_name}'            => '',
+			'{order_date_time}'           => '',
 			'{order_date}'           => '',
 			'{order_subtotal}'       => '',
 			'{order_total}'          => '',
@@ -381,9 +509,31 @@ class Utils {
 			'{user_login}'         => '',
 			'{user_password}'      => '',
 			'{user_email}'         => '',
+			'{set_password_url}'   => '',
 			'{reset_password_url}' => '',
+			'{verify_url}'         => '',
 			'{coupon_expire_date}' => '',
+			'{current_year}'       => date_i18n( 'Y', current_time( 'U' ) ),
 		];
+	}
+
+	/**
+	 * Encode shortcode brackets in replacement data so do_shortcode() cannot parse them.
+	 *
+	 * @param mixed $value Placeholder value.
+	 *
+	 * @return mixed
+	 */
+	private static function neutralize_shortcode_brackets( $value ) {
+		if ( ! is_string( $value ) || '' === $value ) {
+			return $value;
+		}
+
+		if ( false === strpos( $value, '[' ) && false === strpos( $value, ']' ) ) {
+			return $value;
+		}
+
+		return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $value );
 	}
 
 	public static function replace_shortcode( $html, $args, $object = '', $preview = false ) {
@@ -393,11 +543,11 @@ class Utils {
 		if ( $object ) {
 			if ( is_a( $object, 'WC_Order' ) ) {
 
-				$date_fm     = get_option( 'date_format' );
+				$date_fm     = wc_date_format();
 				$refunds     = $object ? $object->get_refunds() : '';
 				$refund_html = '';
 
-				if ( $refunds ) {
+				if ( $refunds && is_array( $refunds ) ) {
 					foreach ( $refunds as $id => $refund ) {
 						$refund_html .= '<div>' . wc_price( '-' . $refund->get_amount(), array( 'currency' => $object->get_currency() ) ) . '</div>';
 					}
@@ -409,7 +559,10 @@ class Utils {
 				$shortcodes['{customer_name}']        = $object->get_formatted_billing_full_name();
 				$shortcodes['{first_name}']           = $object->get_billing_first_name();
 				$shortcodes['{last_name}']            = $object->get_billing_last_name();
-				$shortcodes['{order_date}']           = date_i18n( $date_fm, strtotime( $object->get_date_created() ) );
+				$shortcodes['{user_email}']           = $object->get_billing_email();
+				$created_date                          = $object->get_date_created();
+				$shortcodes['{order_date_time}']       = $created_date ? $created_date->date_i18n( $date_fm . ' ' . wc_time_format() ) : '';
+				$shortcodes['{order_date}']            = $created_date ? $created_date->date_i18n( $date_fm ) : '';
 				$shortcodes['{order_subtotal}']       = $object->get_subtotal_to_display();
 				$shortcodes['{order_total}']          = $object->get_formatted_order_total();
 				$shortcodes['{payment_method}']       = $payment_method;
@@ -437,32 +590,98 @@ class Utils {
 				$shortcodes['{order_tax}'] = $tax;
 			}
 
-			if ( property_exists( $object, 'object' ) && is_a( $object->object, 'WP_User' ) ) {
-				$shortcodes['{user_login}']         = $object->user_login ?? '';
-				$shortcodes['{user_password}']      = $object->user_pass ?? '';
-				$shortcodes['{user_email}']         = $object->user_email ?? '';
-				$shortcodes['{reset_password_url}'] = add_query_arg( [ 'key' => $object->reset_key ?? '', 'id' => $object->user_id ?? '' ],
+			if ( !empty($object->object) && is_a( $object->object, 'WP_User' ) ) {
+				$pw    = $object->user_pass ?? '';
+				$as_pw = strlen( $pw ) > 3 ? substr_replace( $pw, str_repeat( "*", strlen( $pw ) - 3 ), 2, strlen( $pw ) - 3 ) : $pw;
+
+				$shortcodes['{user_login}']             = $object->user_login ?? '';
+				$shortcodes['{user_password}']          = $pw;
+				$shortcodes['{user_password_asterisk}'] = $as_pw;
+				$shortcodes['{user_email}']             = $object->user_email ?? '';
+				if ( empty( $shortcodes['{user_email}'] ) && ! empty( $object->object->user_email ) ) {
+					$shortcodes['{user_email}'] = $object->object->user_email;
+				}
+				if ( ! empty( $object->verify_url ) ) {
+					$shortcodes['{verify_url}'] = (string) $object->verify_url;
+				}
+				$shortcodes['{set_password_url}']       = $object->set_password_url ?? '';
+				$shortcodes['{reset_password_url}']     = add_query_arg( [ 'key' => $object->reset_key ?? '', 'id' => $object->user_id ?? '' ],
 					wc_get_endpoint_url( 'lost-password', '', wc_get_page_permalink( 'myaccount' ) ) );
+				if ( isset( $object->object->ID ) ) {
+					$user_id = $object->object->ID;
+					if ( empty( $shortcodes['{first_name}'] ) ) {
+						$shortcodes['{first_name}'] = get_user_meta( $user_id, 'first_name', true );
+					}
+					if ( empty( $shortcodes['{last_name}'] ) ) {
+						$shortcodes['{last_name}'] = get_user_meta( $user_id, 'last_name', true );
+					}
+					/*Get Dokan verification_key*/
+					$verification_link = '';
+					if ( function_exists( 'dokan_get_option' ) ) {
+						$verification_key = get_user_meta( $user_id, '_dokan_email_verification_key', true );
+						$roles            = $object->roles ?? [];
+						if ( in_array( 'seller', $roles ) && dokan_get_option( 'disable_welcome_wizard', 'dokan_selling' ) == 'off' ) {
+							$verification_link = add_query_arg( array( 'dokan_email_verification' => $verification_key, 'id' => $user_id, 'page' => 'dokan-seller-setup' ), wc_get_page_permalink( 'myaccount' ) );
+						} else {
+							$verification_link = add_query_arg( array( 'dokan_email_verification' => $verification_key, 'id' => $user_id ), wc_get_page_permalink( 'myaccount' ) );
+						}
+					}
+					$shortcodes['{dokan_activation_link}'] = $verification_link;
+				}
 			}
 
 			if ( is_a( $object, 'WP_User' ) ) {
-				$shortcodes['{user_login}']         = $object->user_login ?? '';
-				$shortcodes['{customer_name}']      = $object->register_data['user_name'] ?? '';
-				$shortcodes['{first_name}']         = $object->register_data['first_name'] ?? '';
-				$shortcodes['{last_name}']          = $object->register_data['last_name'] ?? '';
-				$shortcodes['{user_password}']      = $object->register_data['password'] ?? '';
-				$shortcodes['{user_email}']         = $object->user_email ?? '';
-				$shortcodes['{reset_password_url}'] = $object->register_data['password'] ?? '';
+				$pw                                     = $object->register_data['password'] ?? '';
+				$as_pw                                  = strlen( $pw ) > 3 ? substr_replace( $pw, str_repeat( "*", strlen( $pw ) - 3 ), 2, strlen( $pw ) - 3 ) : $pw;
+				$user_id                                = $object->ID;
+				$shortcodes['{user_login}']             = $object->user_login ?? '';
+				$shortcodes['{customer_name}']          = $object->register_data['user_name'] ?? '';
+				$shortcodes['{first_name}']             = $object->register_data['first_name'] ?? '';
+				$shortcodes['{last_name}']              = $object->register_data['last_name'] ?? '';
+				$shortcodes['{user_email}']             = $object->user_email ?? '';
+				$shortcodes['{user_password_asterisk}'] = $as_pw;
+				$shortcodes['{user_password}']          = $pw;
+				$shortcodes['{reset_password_url}']     = $pw;
+				$shortcodes['{set_password_url}']       = $pw;
+				/*Get Dokan verification_key*/
+				$verification_link = '';
+				if ( function_exists( 'dokan_get_option' ) ) {
+					$verification_key = get_user_meta( $user_id, '_dokan_email_verification_key', true );
+					$roles            = $object->roles ?? [];
+					if ( in_array( 'seller', $roles ) && dokan_get_option( 'disable_welcome_wizard', 'dokan_selling' ) == 'off' ) {
+						$verification_link = add_query_arg( array( 'dokan_email_verification' => $verification_key, 'id' => $user_id, 'page' => 'dokan-seller-setup' ), wc_get_page_permalink( 'myaccount' ) );
+					} else {
+						$verification_link = add_query_arg( array( 'dokan_email_verification' => $verification_key, 'id' => $user_id ), wc_get_page_permalink( 'myaccount' ) );
+					}
+				}
+				$shortcodes['{dokan_activation_link}'] = $verification_link;
 			}
 		}
 
-		$shortcodes['{order_note}'] = $args['customer_note'] ?? '';
+		if ( isset( $args['customer_note'] ) ) {
+			$note = wptexturize( make_clickable( $args['customer_note'] ) );
+			if ( strstr( $args['customer_note'], PHP_EOL ) ) {
+				$shortcodes['{order_note}'] = wpautop( $note );
+			} else {
+				$shortcodes['{order_note}'] = $note;
+			}
+		}
+
 		$shortcodes['{coupon_expire_date}'] = $args['coupon_expire_date'] ?? '';
 
 		if ( $preview ) {
 			$shortcodes['{user_login}']    = 'johndoe';
 			$shortcodes['{user_password}'] = 'KG&Q#ToW&kLq0owvLWq4Ck';
 			$shortcodes['{user_email}']    = 'johndoe@domain.com';
+			if ( empty( $shortcodes['{verify_url}'] ) ) {
+				$shortcodes['{verify_url}'] = add_query_arg(
+					[
+						'wc_verify_email_key'  => 'sample',
+						'wc_verify_email_user' => '1',
+					],
+					wc_get_page_permalink( 'myaccount' )
+				);
+			}
 		}
 
 		$custom_shortcode = $preview ? apply_filters( 'viwec_register_preview_shortcode', [], $object ) : apply_filters( 'viwec_register_replace_shortcode', [], $object, $args );
@@ -473,7 +692,30 @@ class Utils {
 			}
 		}
 
-		return str_replace( array_keys( $shortcodes ), array_values( $shortcodes ), $html );
+
+		foreach ( $shortcodes as $token => $value ) {
+			$shortcodes[ $token ] = self::neutralize_shortcode_brackets( $value );
+		}
+
+		$html = str_replace( array_keys( $shortcodes ), array_values( $shortcodes ), $html );
+
+		if ( is_string( $html ) && false !== strpos( $html, '[' ) ) {
+			$html = do_shortcode( $html );
+		}
+
+		return $html;
+	}
+
+
+	public static function minify_html( $message ) {
+		$replace = [
+			'/\>[^\S ]+/s' => '>',     // strip whitespaces after tags, except space
+			'/[^\S ]+\</s' => '<',     // strip whitespaces before tags, except space
+			'/(\s)+/s'     => '\\1',         // shorten multiple whitespace sequences
+//			'/<!--(.|\s)*?-->/' => '' // Remove HTML comments
+		];
+
+		return preg_replace( array_keys( $replace ), array_values( $replace ), $message );
 	}
 }
 

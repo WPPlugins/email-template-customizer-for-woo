@@ -21,6 +21,27 @@ let styleSection = 'style',
         {value: "right", title: "Right", icon: "dashicons dashicons-editor-alignright", checked: false,}
     ],
 
+    viWecFontFamilyOptions = [
+        {id: "Roboto, RobotoDraft, Helvetica, Arial, sans-serif", text: 'Roboto'},
+        {id: "'andale mono', monospace", text: 'Andale Mono'},
+        {id: 'arial, helvetica, sans-serif', text: 'Arial'},
+        {id: "'arial black', sans-serif", text: 'Arial Black'},
+        {id: "'book antiqua', palatino, serif", text: 'Book Antiqua'},
+        {id: "'comic sans ms', sans-serif", text: 'Comic Sans MS'},
+        {id: "'courier new', courier, monospace", text: 'Courier New'},
+        {id: 'georgia, palatino, serif', text: 'Georgia'},
+        {id: 'helvetica, arial, sans-serif', text: 'Helvetica'},
+        {id: 'impact, sans-serif', text: 'Impact'},
+        {id: 'symbol', text: 'Symbol'},
+        {id: 'tahoma, arial, helvetica, sans-serif', text: 'Tahoma'},
+        {id: 'terminal, monaco, monospace', text: 'Terminal'},
+        {id: "'times new roman', times, serif", text: 'Times New Roman'},
+        {id: "'trebuchet ms', geneva, sans-serif", text: 'Trebuchet MS'},
+        {id: 'verdana, geneva, sans-serif', text: 'Verdana'},
+        {id: 'webdings', text: 'Webdings'},
+        {id: "wingdings, 'zapf dingbats'", text: 'Wingdings'},
+    ],
+
     viWecMapObj = viWecParams.shortcode_for_replace;
 
 
@@ -70,9 +91,16 @@ if (ViWec === undefined) {
 })();
 
 jQuery(document).ready(function ($) {
+    window.viWecNoticeBox = (text, color, time = 3000) => {
+        color = color || 'white';
+        let box = $('#viwec-notice-box');
+        box.text(text).css({'color': color, 'bottom': 0});
+        setTimeout(function () {
+            box.css({'bottom': '-50px'});
+        }, time);
+    };
 
     $.fn.handleRow = function () {
-
         if (this.find('.viwec-layout-handle-outer').length === 0) {
             this.append(viWecTmpl('viwec-input-handle-outer', {}));
         }
@@ -97,11 +125,30 @@ jQuery(document).ready(function ($) {
             ViWec.Builder.loadLayoutControl();
         });
 
+        this.on('click', '.viwec-copy-row-btn', function () {
+            let row = $(this).closest('.viwec-block');
+            row = row.prop('outerHTML');
+            localStorage.setItem('viwecCopyRow', row);
+            viWecNoticeBox('Copied');
+        });
+
+        this.on('click', '.viwec-paste-row-btn', function () {
+            let row = localStorage.getItem('viwecCopyRow');
+            if (row) {
+                row = $(row);
+                row.find('.viwec-column-sortable').columnSortAble();
+                row.handleRow().handleColumn();
+                $(this).closest('.viwec-block').after(row);
+            }
+        });
+
         return this;
     };
 
     $.fn.handleElement = function () {
-        this.append(`<div class="viwec-element-handle"><span class="dashicons dashicons-admin-page viwec-duplicate-element-btn" title="Duplicate"></span>
+        this.append(`<div class="viwec-element-handle">
+                <span class="dashicons dashicons-welcome-add-page viwec-copy-element-btn" title="Copy"></span>
+                <span class="dashicons dashicons-admin-page viwec-duplicate-element-btn" title="Duplicate"></span>
                 <span class="dashicons dashicons-no-alt viwec-delete-element-btn" title="Delete"></span></div>`);
     };
 
@@ -150,9 +197,51 @@ jQuery(document).ready(function ($) {
             ViWec.Builder.loadLayoutControl('editColumn');
         });
 
+        this.on('click', '.viwec-column-paste', function () {
+            let item = localStorage.getItem('viwecCopy');
+            if (item) {
+                item = $(item);
+                $(this).closest('.viwec-column').find('.viwec-column-sortable').append(item);
+            }
+        });
+
         return this;
     };
 
+    ViWec.viWecPreventXSS = (text) => {
+        // if (!viWecParams?.DISALLOW_UNFILTERED_HTML){
+        //     return text;
+        // }
+        let $reg, match;
+        //removing <script> tags
+        text.replace(/[<][^<]*script.*[>].*[<].*[\/].*script*[>]/i,"");
+        $reg = /[<][^<]*script.*[>].*[<].*[\/].*script*[>]/i;
+        match = $reg.exec(text);
+        if (match && match?.input && typeof match[0] !== "undefined"){
+            text = match.input.replace(match[0],'');
+        }
+        //removing inline js events
+        text.replace(/([ ]on[a-zA-Z0-9_-]{1,}=\".*\")|([ ]on[a-zA-Z0-9_-]{1,}='.*')|([ ]on[a-zA-Z0-9_-]{1,}=.*[\)])|([ ]on[a-zA-Z0-9_-]{1,}=.*[.].*)/i," ");
+        $reg = /([ ]on[a-zA-Z0-9_-]{1,}=\".*\")|([ ]on[a-zA-Z0-9_-]{1,}='.*')|([ ]on[a-zA-Z0-9_-]{1,}=.*[\)])|([ ]on[a-zA-Z0-9_-]{1,}=.*[.].*)/;
+        match = $reg.exec(text);
+        if (match && match?.input && typeof match[0] !== "undefined"){
+            text = match.input.replace(match[0],' ');
+        }
+        //removing inline js
+        text.replace(/[ ]src.*=[\"](.*javascript:.*|'.*javascript:.*'|.*javascript:.*)[\"]/i,"");
+        $reg = /[ ]src.*=[\"](.*javascript:.*|'.*javascript:.*'|.*javascript:.*)[\"]/i;
+        match = $reg.exec(text);
+        if (match && match?.input && typeof match[1] !== "undefined"){
+            text = match.input.replace(match[1],'');
+        }
+        text.replace(/[ ]href.*=[\"](.*javascript:.*|'.*javascript:.*'|.*javascript:.*)[\"]/i,"");
+        $reg = /[ ]href.*=[\"](.*javascript:.*|'.*javascript:.*'|.*javascript:.*)[\"]/i;
+        match = $reg.exec(text);
+        if (match && match?.input && typeof match[1] !== "undefined"){
+            text = match.input.replace(match[1],'');
+        }
+        return text;
+    }
     ViWec.viWecReplaceShortcode = (text) => {
         if (!text || typeof text !== 'string') return text;
 
@@ -161,7 +250,7 @@ jQuery(document).ready(function ($) {
             return viWecMapObj[matched];
         });
 
-        return text;
+        return ViWec.viWecPreventXSS(text);
     };
 
     ViWec.Components = {
@@ -266,6 +355,7 @@ jQuery(document).ready(function ($) {
             for (let i in component.properties) {
                 var property = component.properties[i];
                 var element = ViWec.Builder.selectedEl;
+                let value;
 
                 if (property.visible === false || property.target && !element.find(property.target).length) continue;
                 if (property.target && element.find(property.target).length) element = element.find(property.target);
@@ -280,13 +370,13 @@ jQuery(document).ready(function ($) {
 
                 if (!property.inputType) continue;
 
-                property.input = property.inputType.init(property.data);
-
+                if (property.inputType.hasOwnProperty('init')) {
+                    property.input = property.inputType.init(property.data);
+                }
 
                 if (property.init) {
                     property.inputType.setValue(property.init(element.get(0)));
                 } else if (property.htmlAttr) {
-                    let value;
                     if (property.htmlAttr === "style") {
                         value = ViWec.StyleManager.getStyle(element, property);
                     } else if (property.htmlAttr === "childStyle") {
@@ -306,7 +396,9 @@ jQuery(document).ready(function ($) {
                     }
                 }
 
-                bindOnChangeToViewer(component, property, element);
+                if (property.input) {
+                    bindOnChangeToViewer(component, property, element);
+                }
 
                 section = property.section ? property.section : '';
                 if (section) {
@@ -324,18 +416,19 @@ jQuery(document).ready(function ($) {
                     if (property.inputType === SectionInput) {
                         attributesArea.find(`.viwec-${section} .${section}-properties`).append(viWecTmpl("viwec-input-sectioninput", property.data));
                         currentKey = property.key ? property.key : currentKey;
+                    } else if (property.label) {
+                        attributesArea.find(`.viwec-${section} .${currentKey}`).append(`<label class="viwec-group-name" for="input-model">${property.label}</label>`);
                     } else {
                         if (!property.hidden) {
                             let row = $(viWecTmpl('viwec-property', property));
                             row.find('.input').append(property.input);
-                            if (typeof property.setup === 'function') row = property.setup(row); //Add custom events
+                            if (typeof property.setup === 'function') row = property.setup(row, value); //Add custom events
 
                             attributesArea.find(`.viwec-${section} .${currentKey}`).append(row);
                             if (typeof property.inputType.subInit === 'function') {
                                 property.inputType.subInit(element);
                             }
                         }
-
                     }
 
                     if (property.inputType.afterInit) {
@@ -370,6 +463,7 @@ jQuery(document).ready(function ($) {
         dragMoveMutation: false,
         isPreview: false,
         designerMode: false,
+        copyStorage: '',
 
         init: function (callback) {
             var self = this;
@@ -419,7 +513,7 @@ jQuery(document).ready(function ($) {
                             let classes = component.classes || '',
                                 unLock = classes.includes('viwec-pro-version'),
                                 dragAble = unLock ? '' : `viwec-${group}-draggable`,
-                                unlockNotice = unLock ? "<div class='viwec-unlock-notice'><a href='#'>Unlock this feature</a></div>" : '',
+                                unlockNotice = unLock ? "<div class='viwec-unlock-notice'><a target='_blank' href='https://villatheme.com/extensions/woocommerce-email-template-customizer/'>Unlock this feature</a></div>" : '',
                                 lockIcon = unLock ? "<div class='dashicons dashicons-lock'></div>" : '',
                                 info = component.info || '';
 
@@ -509,6 +603,14 @@ jQuery(document).ready(function ($) {
                 self.removeFocus();
             });
 
+            body.on('click', '.viwec-copy-element-btn', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                let copiedEl = $(this).closest('.viwec-element');
+                copiedEl = copiedEl.prop('outerHTML');
+                localStorage.setItem('viwecCopy', copiedEl);
+            });
+
             body.on('click', function (e) {
                 if ($(e.target).is('.viwec-layout-row')) {
                     self.removeFocus();
@@ -563,7 +665,7 @@ jQuery(document).ready(function ($) {
                     ui.helper.addClass('viwec-is-dragging');
                 },
                 stop: function (ev, ui) {
-                    ui.item.css({'max-width': '600px', 'width': 'auto', 'height': 'auto', 'z-index': 'unset'});
+                    ui.item.css({'width': 'auto', 'height': 'auto', 'z-index': 'unset'});
                     ui.item.find('.viwec-column-sortable').columnSortAble();
                     ui.item.removeClass('viwec-is-dragging');
                     viWecChange = true;
@@ -609,6 +711,7 @@ jQuery(document).ready(function ($) {
                     ui.helper.click();
                     viWecChange = true;
                     $('#viwec-element-search input.viwec-search').val('').trigger('keyup');
+                    $('#viwec-attributes-list input').trigger('keyup');
                 },
                 connectToSortable: '.viwec-column-sortable'
             });

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!DOCTYPE html>
 <html <?php language_attributes(); ?> xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <title><?php echo get_bloginfo( 'name', 'display' ); ?></title>
+    <title><?php echo esc_html( get_bloginfo( 'name', 'display' ) ); ?></title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -17,59 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     <!--[if (mso 16)]>
     <style type="text/css">
-        a {
-            text-decoration: none;
-        }
-
         span {
             vertical-align: middle;
         }
     </style>
     <![endif]-->
-
-    <style type="text/css">
-        #outlook a {
-            padding: 0;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            -webkit-text-size-adjust: 100%;
-            -ms-text-size-adjust: 100%;
-        }
-
-        table, td {
-            mso-table-lspace: 0pt;
-            mso-table-rspace: 0pt;
-        }
-
-        img {
-            border: 0;
-            height: auto;
-            line-height: 100%;
-            outline: none;
-            text-decoration: none;
-            -ms-interpolation-mode: bicubic;
-            vertical-align: middle;
-        }
-
-        p {
-            display: block;
-            margin: 0;
-            line-height: inherit;
-            font-size: inherit;
-        }
-
-        div.viwec-responsive {
-            display: inline-block;
-        }
-    </style>
-
     <!--[if mso]>
     <xml>
         <o:OfficeDocumentSettings>
@@ -78,57 +30,68 @@ if ( ! defined( 'ABSPATH' ) ) {
     </xml>
     <![endif]-->
 
-    <!--[if lte mso 11]>
-    <style type="text/css">
-        .viwec-responsive {
-            width: 100% !important;
-        }
-    </style>
-    <![endif]-->
-
     <!--[if mso | IE]>
     <style type="text/css">
-        .viwec-responsive {
-            width: 100% !important;
+        table {
+            font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
         }
     </style>
     <![endif]-->
 
-    <!--[if !mso]><!-->
-    <link href="https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700" rel="stylesheet" type="text/css">
     <style type="text/css">
-        @import url(https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700);
-    </style>
-    <!--<![endif]-->
-
-    <style type="text/css">
-
-        @media only screen and (min-width: 380px) {
-            a {
-                text-decoration: none;
+        <?php echo wp_kses_post( apply_filters('viwec_after_render_style','') )?>
+        @media screen and (max-width: <?php echo esc_attr($responsive);?>px) {
+            img {
+                padding-bottom: 10px;
             }
-
-            td {
-                overflow: hidden;
+            .viwec-responsive{
+                display: inline-block !important;
             }
-
-            div.viwec-responsive {
-                display: inline-block;
-            }
-
-        }
-
-        @media only screen and (max-width: 380px) {
-            a {
-                text-decoration: none;
-            }
-
-            td {
-                overflow: hidden;
-            }
-
-            .viwec-responsive {
+            td.viwec-responsive.viwec-product-responsive *,
+            .viwec-responsive, .viwec-responsive table, .viwec-button-responsive {
                 width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+            }
+
+            table.viwec-no-full-width-on-mobile {
+                min-width: 0 !important;
+                width: auto !important;
+            }
+            td.viwec-responsive tbody,
+            td.viwec-responsive tbody  tr,
+            td.viwec-responsive tbody  tr td {
+                display: inline-block !important;
+                width: 100% !important;
+            }
+            td.viwec-responsive table.viwec-no-full-width-on-mobile td,
+            td.viwec-responsive table.viwec-no-full-width-on-mobile * td{
+                width: auto !important;
+            }
+
+            td.viwec-responsive table.viwec-no-full-width-on-mobile,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default table,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default * table {
+                display: table !important;
+            }
+            td.viwec-responsive table.viwec-no-full-width-on-mobile tbody,
+            td.viwec-responsive table.viwec-no-full-width-on-mobile * tbody,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default tbody,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default * tbody {
+                display: table-row-group !important;
+            }
+            td.viwec-responsive table.viwec-no-full-width-on-mobile tr,
+            td.viwec-responsive table.viwec-no-full-width-on-mobile * tr,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default tr,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default * tr {
+                display: table-row !important;
+            }
+
+            td.viwec-responsive table.viwec-no-full-width-on-mobile td,
+            td.viwec-responsive table.viwec-no-full-width-on-mobile * td,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default td,
+            td.viwec-responsive table.html_wc_hook .html_wc_hook_default * td {
+                display: table-cell !important;
             }
 
             .viwec-responsive-padding {
@@ -139,32 +102,120 @@ if ( ! defined( 'ABSPATH' ) ) {
                 display: none !important;
             }
 
-            .viwec-responsive-center {
+            .viwec-responsive-center, .viwec-responsive-center p, .viwec-center-on-mobile p {
                 text-align: center !important;
             }
 
-            #wrapper {
-                min-width: 380px !important;
-            }
-
-            .viwec-mobile-50 {
+            .viwec-mobile-50,
+            table.viwec-responsive tbody  tr td.viwec-mobile-50 {
                 width: 50% !important;
+                min-width: 50% !important;
+                max-width: 50% !important;
+            }
+            .viwec-mobile-50 .woocommerce-Price-amount {
+                margin-right: 1px;
             }
 
-            .viwec-mobile-button-padding {
-                padding: 10px 20px !important;
+            #viwec-responsive-min-width {
+                min-width: 100% !important;
             }
+        }
+        #viwec-responsive-wrap {
+            box-sizing:border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        #viwec-responsive-wrap *{
+            color:inherit;
+            box-sizing: border-box;
+        }
+        #viwec-responsive-min-width {
+            min-width: <?php echo esc_attr($width);?>px;
+        }
+        #viwec-responsive-wrap #body_content {
+            width: 100% !important;
+        }
+        #viwec-responsive-wrap #outlook a {
+            padding: 0;
+        }
+
+        #viwec-responsive-wrap a {
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        #viwec-responsive-wrap td {
+            overflow: hidden;
+        }
+
+        td.viwec-row {
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: top;
+        }
+        td.viwec-responsive *{
+            max-width: 100% ;
+        }
+
+        div.viwec-responsive {
+            display: inline-block;
+        }
+
+        #viwec-responsive-wrap img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+            vertical-align: middle;
+            background-color: transparent;
+            max-width: 100%;
+        }
+        #viwec-responsive-wrap p {
+            display: block;
+            margin: 0;
+            line-height: inherit;
+            /*font-size: inherit;*/
+        }
+
+        #viwec-responsive-wrap small {
+            display: block;
+            font-size: 13px;
+        }
+
+        #viwec-transferred-content small {
+            display: inline;
+        }
+
+        #viwec-transferred-content td {
+            vertical-align: top;
+        }
+        a {
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        td {
+            overflow: hidden;
         }
 
     </style>
 
-
 </head>
 
-<body <?php echo is_rtl() ? 'rightmargin' : 'leftmargin'; ?>="0" marginwidth="0" topmargin="0" marginheight="0" offset="0">
-<div id="wrapper" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>"
-     style="min-width: 620px; width: 100%;box-sizing:border-box;padding:20px 0;<?php echo esc_attr( $bg_style ); ?>">
-    <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%" style="font-size: 15px; ">
+<body vlink="#FFFFFF" <?php echo esc_attr($direction == 'rtl' ? 'rightmargin' : 'leftmargin'); ?>="0" marginwidth="0" topmargin="0" marginheight="0" offset="0">
+
+<div id="viwec-responsive-wrap" style="<?php echo esc_attr( $bg_style ); ?>">
+    <table border="0" cellpadding="0" cellspacing="0" height="100%" align="center" width="100%" style="margin: 0;">
         <tbody>
         <tr>
-            <td align="center" valign="top" id="body_content" style="<?php echo esc_attr( $bg_style ); ?>background-size:cover;">
+            <td style="padding: 20px 10px;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" align="center" width="<?php echo esc_attr( $width ) ?>"
+                       style="font-size: 15px; margin: 0 auto; padding: 0; border-collapse: collapse;font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif;">
+                    <tbody>
+                    <tr>
+                        <td align="center" valign="top" id="body_content" style="<?php echo esc_attr( $bg_style ); ?>background-size:cover;">
+                            <div class="viwec-responsive-min-width">

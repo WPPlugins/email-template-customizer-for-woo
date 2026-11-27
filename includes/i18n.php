@@ -105,6 +105,13 @@ class I18n {
 			'discount'                => esc_html__( 'Discount', 'viwec-email-template-customizer' ),
 			'product_price'           => esc_html__( 'Price', 'viwec-email-template-customizer' ),
 			'product_quantity'        => esc_html__( 'Quantity', 'viwec-email-template-customizer' ),
+			'auto_add_to_cart'        => esc_html__( 'Auto add to cart in product URL', 'viwec-email-template-customizer' ),
+			'enable'                  => esc_html__( 'Enable', 'viwec-email-template-customizer' ),
+			'show_sku'                => esc_html__( 'Show SKU', 'viwec-email-template-customizer' ),
+			'font_size'               => esc_html__( 'Font size(px)', 'viwec-email-template-customizer' ),
+			'font_weight'             => esc_html__( 'Font weight', 'viwec-email-template-customizer' ),
+			'options'                 => esc_html__( 'Options', 'viwec-email-template-customizer' ),
+			'remove_product_link'     => esc_html__( 'Remove product link', 'viwec-email-template-customizer' ),
 		];
 	}
 }

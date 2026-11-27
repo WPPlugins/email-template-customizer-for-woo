@@ -160,6 +160,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
   border-radius: 4px;
   font-weight: 500;
   font-size: 14px;
+  width: 100%;
 }
 
 .viwec-get-pro-version:hover {
@@ -167,6 +168,17 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
   color: white;
 }
 
+.viwec-hidden {
+  display: none !important;
+}
+
+.viwec-relative {
+  position: relative;
+}
+
+.viwec-flex {
+  display: flex;
+}
 
 #wpcontent, #wpfooter {
   padding-left: 0;
@@ -223,6 +235,10 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
 
   #poststuff {
     padding-top: 0;
+  }
+
+  #side-sortables {
+    display: none;
   }
 
   .wrap {
@@ -298,61 +314,11 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       padding: 4px 20px;
     }
   }
+}
 
-  #postbox-container-1 {
-    position: fixed;
-    top: 32px;
-    right: 0;
-    margin-right: 0 !important;
-    background-color: white;
-    height: 100vh;
-    box-shadow: $box-shadow;
-    margin-top: -1px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: thin;
-
-    .postbox .hndle, .stuffbox .hndle {
-      border: none;
-    }
-
-    .postbox {
-      border: none;
-      border-top: 1px solid #ccd0d4;
-      box-shadow: none;
-      margin-bottom: 3px;
-      display: none;
-    }
-
-    #submitdiv {
-      margin: 0;
-    }
-
-    #submitdiv, #viwec-email-type, #viwec-email-rules, #viwec-email-testing, #viwec-email-data, #viwec-email-template-note {
-      display: block;
-    }
-
-    #viwec-exim-data, #viwec-admin-note {
-      width: 100%;
-      border-color: #bbb;
-      margin-bottom: 5px;
-    }
-  }
-
-  #postbox-container-2 {
-    .postbox, .postbox-header {
-      display: none;
-    }
-
-    #viwec-email-builder {
-      display: block;
-    }
-  }
-
-  form#post, .wp-heading-inline, #screen-options-wrap {
-    margin-left: 320px;
-    margin-top: -40px;
-  }
+form#post, .wp-heading-inline, #screen-options-wrap {
+  margin-left: 320px;
+  margin-top: -40px;
 }
 
 #titlewrap {
@@ -411,6 +377,14 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
 
 #viwec-email-editor-container {
   background-color: white;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .iris-picker, .iris-picker * {
+    box-sizing: content-box
+  }
 }
 
 #viwec-control-panel {
@@ -445,7 +419,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
     z-index: 9;
     background-color: white;
     padding: 0.5em calc(0.5em + 4px);
-    width: 270px;
+    width: 292px;
 
     .dashicons.dashicons-search {
       position: absolute;
@@ -461,6 +435,14 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
   #viwec-component-name {
     padding: 0.8em 0.5em;
     font-weight: bold;
+  }
+
+  #viwec-custom-css {
+    padding: 10px 5px;
+
+    textarea {
+      width: 100%;
+    }
   }
 
   input, select {
@@ -517,6 +499,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       text-align: center;
       color: #666666;
       position: relative;
+      user-select: none;
 
       &:hover {
         box-shadow: 0px 0px 3px 2px #ddd;
@@ -526,7 +509,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       }
 
       .viwec-control-icon {
-        height: 30px;
+        height: 50px;
         padding: 10px;
       }
 
@@ -616,6 +599,15 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
     }
   }
 
+  .viwec-col-32 {
+    width: 100%;
+
+    .form-control {
+      margin: 0;
+    }
+  }
+
+
   [class^="viwec-col-"], [class*=" viwec-col-"] {
     vertical-align: top;
   }
@@ -675,6 +667,10 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
     position: relative;
     margin-right: 3px;
     margin-bottom: 10px;
+
+    input[type=text] {
+      padding-right: 25px;
+    }
 
     .input {
       padding-top: 3px;
@@ -773,7 +769,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
 
       .section {
         border: 1px solid #ddd;
-        margin-bottom: -1px;
+        margin-bottom: 10px;
 
         .text_editor_header {
           margin: 0;
@@ -787,6 +783,10 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
     }
 
     .section {
+      .title {
+        background-color: #efefef;
+      }
+
       .content.active {
         padding: 0;
         display: block;
@@ -865,9 +865,14 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
 }
 
 #viwec-email-editor-wrapper {
-  width: 100%;
+  width: 100% !important;
   min-width: 600px;
   padding: 80px 0;
+  position: relative;
+  margin: auto;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 
   * {
     box-sizing: border-box;
@@ -903,6 +908,11 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       vertical-align: top;
     }
 
+    th, td {
+      border-style: solid;
+      border-width: 0;
+    }
+
     p {
       margin: 0;
       font-size: inherit;
@@ -915,6 +925,9 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       max-width: 100%;
     }
 
+    small {
+      display: block;
+    }
 
     .viwec-block {
       position: relative;
@@ -923,6 +936,8 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
         background-repeat: no-repeat;
         background-size: cover;
         background-position: top;
+        margin: auto;
+        width: 100% !important;
       }
 
       &:hover {
@@ -978,6 +993,9 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
         z-index: 9999 !important;
       }
 
+      .viwec-template-block {
+        min-height: 50px;
+      }
     }
 
     .viwec-placeholder {
@@ -1052,9 +1070,9 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       width: auto !important;
     }
 
-    .viwec-column-edit {
+    .viwec-column-control {
       position: absolute;
-      top: -22px;
+      top: -20px;
       right: 0;
       //transform: translateX(-50%);
       background-color: $color-light-blue;
@@ -1062,12 +1080,13 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       z-index: 99999;
       display: none;
 
-      .dashicons-edit {
+      .dashicons {
         font-size: 18px;
-      }
+        line-height: 21px;
 
-      &:hover {
-        background-color: $color-blue;
+        &:hover {
+          background-color: $color-blue;
+        }
       }
     }
 
@@ -1082,10 +1101,15 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
         background-color: $color-blue;
       }
 
-      .viwec-delete-element-btn, .viwec-duplicate-element-btn {
+      .viwec-delete-element-btn, .viwec-duplicate-element-btn, .viwec-copy-element-btn {
         color: white;
         background-color: $color-light-blue;
         vertical-align: top;
+      }
+
+      .viwec-copy-element-btn {
+        font-size: 18px;
+        line-height: 21px;
       }
 
       .viwec-duplicate-element-btn {
@@ -1098,7 +1122,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       position: relative;
       overflow: hidden;
       max-width: 100%;
-      width: auto !important;
+      //width: inherit;
 
       &:hover {
         outline: 1px dashed $color-light-blue;
@@ -1131,6 +1155,39 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
     .viwec-column-sortable, .viwec-layout-row, .viwec-element, .viwec-button {
       border-width: 0;
       border-style: solid;
+    }
+
+    .viwec-sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      padding: 0;
+      margin: 0;
+
+      td, th {
+        padding: 8px;
+        text-align: left;
+        border: 1px solid #e5e5e5;
+      }
+    }
+
+    span.viwec-hook-name {
+      display: inline;
+      font-size: 12px;
+      color: #9e9e9e !important;
+      font-style: italic;
+      line-height: 1;
+      vertical-align: baseline;
+      font-weight: normal;
+    }
+
+    &.viwec-direction-rtl {
+      .viwec-price-width {
+        text-align: left !important;
+      }
+
+      .viwec-element {
+        direction: rtl;
+      }
     }
   }
 
@@ -1190,6 +1247,28 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
       }
     }
   }
+
+  .viwec-note {
+    display: block;
+    font-size: 12px;
+    color: #9e9e9e !important;
+    font-style: italic;
+    line-height: 1;
+    font-weight: normal;
+  }
+
+}
+
+#viwec-notice-box {
+  position: fixed;
+  left: 50%;
+  bottom: -50px;
+  padding: 10px;
+  transform: translateX(-50%);
+  background-color: #222222;
+  z-index: 9999;
+  color: white;
+  transition: bottom 500ms;
 }
 
 .viwec-column {
@@ -1198,7 +1277,7 @@ $box-shadow: 0 1px 2px 0 rgba(34, 36, 38, .15), 0 0 0 1px rgba(34, 36, 38, .15);
   z-index: 9;
 
   &:hover {
-    .viwec-column-edit {
+    .viwec-column-control {
       display: block !important;
     }
   }
@@ -1218,11 +1297,6 @@ input.form-control, select.form-control, .viwec-col-full.input {
   }
 }
 
-.viwec.vi-ui.modal .content {
-  //background-color: #f2f2f2;
-}
-
-
 .viwec-is-dragging {
   width: 80px !important;
   height: 30px !important;
@@ -1241,58 +1315,73 @@ input.form-control, select.form-control, .viwec-col-full.input {
   }
 }
 
-#viwec-email-rules, #viwec-email-type, #viwec-email-testing {
-  select, input[type=text] {
-    width: 100%;
-    border-color: #bbbbbb;
-    padding: 3px 5px;
-  }
+#viwec-right-sidebar {
+  position: fixed;
+  top: 32px;
+  right: 0;
+  bottom: 0;
+  margin-right: 0 !important;
+  background-color: white;
+  box-shadow: $box-shadow;
+  margin-top: -1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  width: 280px;
 
-  label {
-    display: block;
-    margin: 7px 0;
-  }
+  .viwec-setting-box {
+    padding: 10px;
 
-  .select2-container {
-    border: 1px solid #bbb;
-    border-radius: 3px;
-    width: 100% !important;
-  }
-
-  .select2-container--default .select2-selection--multiple .select2-selection__rendered li {
-    min-width: auto;
-  }
-
-  li.select2-search {
-    margin: 0;
-  }
-
-  .select2-search__field {
-    width: auto !important;
-    margin: 0;
-  }
-}
-
-#viwec-email-rules, #viwec-email-type {
-  a.viwec-get-pro-version {
-    text-decoration: none;
-  }
-
-  .viwec-get-pro-version {
-    p {
-      margin: 0;
-      background: #ffbf49;
-      padding: 5px;
-      font-weight: 600;
-      color: white;
-      text-decoration: none;
-      text-align: center;
-      font-size: 16px;
+    .viwec-btn-group {
+      width: 100%;
     }
+
+    .vi-ui.button {
+      padding: 8px;
+      line-height: 1.2;
+    }
+
+    .viwec-box-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .viwec-option-label {
+      display: block;
+      margin: 7px 0;
+    }
+
+    .select2-container {
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      width: 100% !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__rendered li {
+      min-width: auto;
+    }
+
+    li.select2-search {
+      margin: 0;
+    }
+
+    .select2-search__field {
+      width: auto !important;
+      margin: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #bbbbbb;
+    }
+
   }
 
-  .viwec-setting-row {
-    position: relative;
+  textarea {
+    width: 100%;
+    border: 1px solid #bbbbbb;
+  }
+  .dashicons, .dashicons-before:before{
+    line-height: 1;
   }
 
   .viwec-group-input {
@@ -1317,20 +1406,33 @@ input.form-control, select.form-control, .viwec-col-full.input {
   input[name=viwec_settings_subtotal] {
     padding-left: 15px;
   }
-}
 
-#viwec-email-testing {
-  .viwec-btn-group {
-    margin: 10px 0;
-    width: 100%;
+  a.viwec-get-pro-version {
+    text-decoration: none;
+  }
 
-    .button {
-      padding: 8px;
+  .viwec-get-pro-version {
+    p {
+      margin: 0;
+      background: #ffbf49;
+      padding: 5px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      font-size: 16px;
     }
   }
 
   .viwec-send-test-email-result {
-    float: right;
+    display: none;
+    background: white;
+    padding: 5px 10px;
+    position: absolute;
+    right: 10px;
+    box-shadow: 0px 1px 5px 1px #ccc;
+    margin-top: 5px;
+    border-radius: 5px;
   }
 
   .viwec-success {
@@ -1342,10 +1444,50 @@ input.form-control, select.form-control, .viwec-col-full.input {
   }
 
   .viwec-send-test-email-btn {
-    margin: 0;
+    margin-left: -6px;
+    border: 1px solid #bbb;
+    box-shadow: none !important;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    width: 60px;
   }
 
+  select, input[type=text] {
+    width: 100%;
+    border-color: #bbbbbb;
+    padding: 3px 5px;
+  }
 
+  .viwec-attachments-list {
+    margin-bottom: 10px;
+  }
+
+  .viwec-attachment-el {
+    width: 100%;
+    position: relative;
+    text-align: left;
+    padding-right: 30px !important;
+
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+
+    a {
+      display: block;
+      overflow: hidden;
+    }
+
+    .viwec-remove-attachment {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      transform: translateY(-50%);
+
+      &:hover {
+        color: red;
+      }
+    }
+  }
 }
 
 #viwec-email-data {
@@ -1401,6 +1543,7 @@ input.form-control, select.form-control, .viwec-col-full.input {
 
   ::-webkit-scrollbar {
     width: 7px;
+    height: 7px;
   }
 
   /* Track */
@@ -1423,15 +1566,14 @@ input.form-control, select.form-control, .viwec-col-full.input {
 }
 
 
-.vi-ui.modal > .content {
-  width: auto;
-}
-
-.vi-ui.modal > .actions {
-  height: 30px;
-}
-
 .vi-ui.modals {
+  .vi-ui.modal > .content {
+    width: auto;
+  }
+
+  .vi-ui.modal > .actions {
+    height: 30px;
+  }
 
   .viwec-view-btn-group {
     float: right;
@@ -1440,23 +1582,37 @@ input.form-control, select.form-control, .viwec-col-full.input {
     .button {
       padding: 8px 16px;
     }
-  }
-
-  .vi-ui.modal .scrolling.content {
-    //max-height: calc(78vh);
-    //padding: 0;
+    .dashicons, .dashicons-before:before{
+      line-height: 1;
+    }
   }
 
   .vi-ui.scrolling.modal {
     margin: 3rem auto;
   }
+
+  .vi-ui.modal {
+    width: auto;
+  }
 }
 
+.viwec-email-preview-content {
+  address {
+    font-style: normal;
+  }
+
+  p {
+    font-size: unset;
+  }
+}
 
 .viwec-mobile-preview {
   #body_content {
-    & > table {
+    & .viwec-responsive-min-width > table {
       width: 300px;
+    }
+    td.viwec-responsive {
+      display: inline-block !important;
     }
 
     .viwec-responsive {
@@ -1471,16 +1627,20 @@ input.form-control, select.form-control, .viwec-col-full.input {
       display: none !important;
     }
 
-    .viwec-responsive-center {
+    .viwec-responsive-center, .viwec-responsive-center p {
       text-align: center !important;
     }
 
     .viwec-mobile-50 {
       width: 50% !important;
+      display: inline-block !important;
+      .woocommerce-Price-amount{
+        margin-right: 1px;
+      }
     }
 
-    .viwec-mobile-button-padding {
-      padding: 10px 20px !important;
+    .viwec-center-on-mobile p {
+      text-align: center !important;
     }
   }
 }
@@ -1519,6 +1679,10 @@ input.form-control, select.form-control, .viwec-col-full.input {
     }
   }
 
+  #viwec-right-sidebar {
+    top: 0;
+  }
+
   #wpbody {
     margin-left: 0;
   }
@@ -1543,9 +1707,6 @@ input.form-control, select.form-control, .viwec-col-full.input {
     margin-top: 20px;
   }
 
-  #wpbody-content #postbox-container-1 {
-    top: 0;
-  }
 
   #viwec-main-actions {
     margin-bottom: 0;
@@ -1565,6 +1726,55 @@ input.form-control, select.form-control, .viwec-col-full.input {
 
 .vi-ui.dimmer {
   z-index: 9999;
+}
+
+html[dir=rtl] {
+  #wpbody {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  #viwec-control-panel {
+    left: auto;
+    right: 160px;
+  }
+
+  #viwec-right-sidebar {
+    left: 0;
+    right: auto;
+  }
+
+  form#post, .wp-heading-inline, #screen-options-wrap {
+    margin-right: 320px;
+    margin-left: auto;
+  }
+
+
+  .folded {
+    #viwec-control-panel {
+      left: auto;
+      right: 36px;
+    }
+
+    #wpbody-content form#post {
+      margin-left: 0;
+      box-sizing: border-box;
+    }
+  }
+
+  .viwec-order-detail.viwec-item-style-1 {
+    .viwec-p-name, .viwec-text-product {
+      text-align: right !important;
+    }
+  }
+
+
+  .viwec-admin-bar-hidden {
+
+    #viwec-control-panel {
+      right: 0;
+    }
+  }
 }
 
 #viwec-main-actions {
@@ -1650,7 +1860,7 @@ input.form-control, select.form-control, .viwec-col-full.input {
     bottom: 40px;
     left: 0;
     right: 0;
-    height: 30px;
+    //height: 30px;
     padding: 10px;
     display: none;
   }
@@ -1717,9 +1927,6 @@ input.form-control, select.form-control, .viwec-col-full.input {
   box-shadow: 0 0 0 1px #999999;
 }
 
-.viwec-hidden {
-  display: none;
-}
 
 .wacv-explain {
   font-size: 13px !important;

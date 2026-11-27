@@ -20,6 +20,7 @@ if ( ! class_exists( 'VIWEC_Render_Email_Template' ) ) {
 			if ( ! empty( $args['order'] ) ) {
 				$this->set_order( $args['order'] );
 			}
+			add_filter( 'woocommerce_email_styles', array( $this, 'remove_style' ), 99 );
 		}
 
 		public function set_order( $order ) {
@@ -37,10 +38,10 @@ if ( ! class_exists( 'VIWEC_Render_Email_Template' ) ) {
 			if ( ! $this->temp_id ) {
 				return;
 			}
-			$email_template        = Email_Render::init();
+			$email_template        = Email_Render::init( [ 'template_id' => $this->temp_id ] );
 			$email_template->order = $this->order;
 			$data                  = get_post_meta( $this->temp_id, 'viwec_email_structure', true );
-			$data                  = json_decode( html_entity_decode( $data ), true );
+			$data                  = json_decode( VIWEC\INC\Init::html_entity_decode( $data ), true );
 			$email_template->render( $data );
 		}
 
@@ -49,10 +50,14 @@ if ( ! class_exists( 'VIWEC_Render_Email_Template' ) ) {
 			$post    = get_post( $this->temp_id );
 			if ( $post ) {
 				$subject = $post->post_title;
-				$subject = Utils::replace_shortcode( $subject, '', $this->order );
+				$subject = htmlspecialchars_decode( Utils::replace_shortcode( $subject, '', $this->order ) );
 			}
 
 			return $subject;
+		}
+
+		public function remove_style() {
+			return '';
 		}
 	}
 }

@@ -30,7 +30,7 @@ for ( $i = 0; $i < 2; $i ++ ) {
         </td>
 
         <td style='<?php echo esc_attr( $th_style_right ) ?>'>
-			<?php echo wc_price( 25 ); ?>
+			<?php echo wp_kses( wc_price( 25 ) , viwec_allowed_html()); ?>
         </td>
     </tr>
 	<?php

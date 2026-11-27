@@ -44,6 +44,226 @@ jQuery(document).ready(function ($) {
         }
     };
 
+
+    const headerGroup = (key, name, style_section = false) => {
+        if (!(key && name)) {
+            return {};
+        }
+        return {
+            key: key,
+            inputType: SectionInput,
+            name: false,
+            section: style_section ? styleSection : contentSection,
+            data: {header: name},
+        };
+    };
+
+    const attrsGroupLabel = (label = '', style_section = false) => {
+        return {label: label, inputType: 'groupLabel', section: style_section ? styleSection : contentSection};
+    };
+
+    const padding = (type, target = '', name = 'Top', col = 4) => {
+        return {
+            name: name,
+            key: `padding-${type}`,
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: NumberInput,
+            unit: 'px',
+            data: {min: 0, max: 50, step: 1}
+        };
+    };
+
+    const paddingLeft = (target = '', name = 'Left', col = 4) => {
+        return padding('left', target, name, col);
+    };
+    const paddingTop = (target = '', name = 'Top', col = 4) => {
+        return padding('top', target, name, col);
+    };
+    const paddingRight = (target = '', name = 'Right', col = 4) => {
+        return padding('right', target, name, col);
+    };
+
+    const paddingBottom = (target = '', name = 'Bottom', col = 4) => {
+        return padding('bottom', target, name, col);
+    };
+    const paddingGroup = (target) => {
+        return [
+            attrsGroupLabel('Padding (px)', true),
+            paddingLeft(target),
+            paddingTop(target),
+            paddingRight(target),
+            paddingBottom(target),
+        ];
+    };
+    const borderColor = (target, name = 'Color', col = 8) => {
+        return {
+            name: name,
+            key: "border-color",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: ColorInput,
+        };
+    };
+
+    const borderStyle = (target, name = 'Style', col = 8) => {
+        return {
+            name: name,
+            key: "border-style",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: SelectInput,
+            data: {
+                options: [
+                    {id: 'solid', text: 'Solid'},
+                    {id: 'dotted', text: 'Dotted'},
+                    {id: 'dashed', text: 'Dashed'},
+                ]
+            }
+        };
+    };
+
+    const borderWidth = (type, target = '', name = 'Top', col = 4) => {
+        return {
+            name: name,
+            key: `border-${type}-width`,
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: NumberInput,
+            unit: 'px',
+            data: {min: 0, max: 50, step: 1}
+        };
+    };
+
+    const borderTop = (target = '', name = 'Top', col = 4) => {
+        return borderWidth('top', target, name, col);
+    };
+
+    const borderLeft = (target = '', name = 'Left', col = 4) => {
+        return borderWidth('left', target, name, col);
+    };
+
+    const borderRight = (target = '', name = 'Right', col = 4) => {
+        return borderWidth('right', target, name, col);
+    };
+
+    const borderBottom = (target = '', name = 'Bottom', col = 4) => {
+        return borderWidth('bottom', target, name, col);
+    };
+
+    const borderRadius = (type, target = '', name = 'Bottom', col = 8) => {
+        return {
+            name: name,
+            key: `border-${type}-radius`,
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: NumberInput,
+            unit: 'px',
+            data: {min: 0, max: 50, step: 1}
+        };
+    };
+
+    const borderTopLeftRadius = (target = '', name = 'Top left', col = 8) => {
+        return borderRadius('top-left', target, name, col);
+    };
+
+    const borderBottomLeftRadius = (target = '', name = 'Bottom left', col = 8) => {
+        return borderRadius('bottom-left', target, name, col);
+    };
+
+    const borderTopRightRadius = (target = '', name = 'Top right', col = 8) => {
+        return borderRadius('top-right', target, name, col);
+    };
+
+    const borderBottomRightRadius = (target = '', name = 'Bottom right', col = 8) => {
+        return borderRadius('bottom-right', target, name, col);
+    };
+
+    const borderGroup = (target) => {
+        return [
+            borderColor(target, 'Border color'),
+            borderStyle(target, 'Border style'),
+            attrsGroupLabel('Border width(px)', true),
+            borderLeft(target),
+            borderTop(target),
+            borderRight(target),
+            borderBottom(target),
+        ];
+    };
+
+    const fontSize = (target, name = i18n['font_size'], col = 8) => {
+        return {
+            name: name,
+            key: "font-size",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            unit: 'px',
+            inputType: NumberInput
+        };
+    };
+
+    const fontWeight = (target, name = i18n['font_weight'], col = 8) => {
+        return {
+            name: name,
+            key: "font-weight",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: SelectInput,
+            data: {options: viWecFontWeightOptions}
+        };
+    };
+
+    const lineHeight = (target, name = 'Line height (px)', col = 8) => {
+        return {
+            name: name,
+            key: "line-height",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            unit: 'px',
+            inputType: NumberInput
+        };
+    };
+
+    const textColor = (target, name = 'Text color', col = 8) => {
+        return {
+            name: name,
+            key: "color",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: ColorInput
+        };
+    };
+
+    const bgColor = (target, name = 'Background color', col = 8) => {
+        return {
+            name: name,
+            key: "background-color",
+            target: target,
+            htmlAttr: target ? 'childStyle' : 'style',
+            section: styleSection,
+            col: col,
+            inputType: ColorInput
+        };
+    };
+
 //Sample
 
     ViWec.Components.add({
@@ -200,38 +420,58 @@ jQuery(document).ready(function ($) {
         name: i18n['image'],
         icon: 'image',
         html: `<img src="${viWecParams.placeholder}" class="viwec-image" style="max-width: 100%; ">`,
-        properties: [{
-            key: "image_header",
-            inputType: SectionInput,
-            name: false,
-            section: contentSection,
-            data: {header: i18n['image']},
-        }, {
-            // name: "Select Image",
-            key: "src",
-            htmlAttr: "src",
-            target: 'img',
-            section: contentSection,
-            col: 16,
-            inputType: ImgInput,
-            data: {text: i18n['select'], classes: 'viwec-open-bg-img'}
-        }, {
-            key: "image_header",
-            inputType: SectionInput,
-            name: false,
-            section: styleSection,
-            data: {header: "Size"},
-        }, {
-            name: "Width (px)",
-            key: "width",
-            htmlAttr: "childStyle",
-            target: 'img',
-            section: styleSection,
-            col: 16,
-            inputType: NumberInput,
-            unit: 'px',
-            data: {min: 0, max: 600, step: 1}
-        }],
+        properties: [
+            {
+                key: "image_header",
+                inputType: SectionInput,
+                name: false,
+                section: contentSection,
+                data: {header: i18n['image']},
+            },
+            {
+                // name: "Select Image",
+                key: "src",
+                htmlAttr: "src",
+                target: 'img',
+                section: contentSection,
+                col: 16,
+                inputType: ImgInput,
+                data: {text: i18n['select'], classes: 'viwec-open-bg-img'}
+            },
+            {
+                name: "URL",
+                key: "data-href",
+                htmlAttr: "data-href",
+                section: contentSection,
+                col: 32,
+                inputType: TextInput,
+            },
+            {
+                name: "Alt",
+                key: "data-alt",
+                htmlAttr: "data-alt",
+                section: contentSection,
+                col: 32,
+                inputType: TextInput,
+            },
+            {
+                key: "image_header",
+                inputType: SectionInput,
+                name: false,
+                section: styleSection,
+                data: {header: "Size"},
+            }, {
+                name: "Width (px)",
+                key: "width",
+                htmlAttr: "childStyle",
+                target: 'img',
+                section: styleSection,
+                col: 16,
+                inputType: NumberInput,
+                unit: 'px',
+                data: {min: 0, max: 600, step: 1}
+            }
+        ],
         inheritProp: ['alignment', 'padding', 'background']//, 'border']
     });
 
@@ -240,7 +480,7 @@ jQuery(document).ready(function ($) {
         name: i18n['button'],
         icon: 'button',
         html: `<a href="#" class="viwec-button viwec-background viwec-padding" 
-                style="border-style:solid;display:inline-block;padding: 10px 20px;text-decoration: none;text-align: center;max-width: 100%;background-color: #dddddd">
+                style="border-style:solid;display:inline-block;text-decoration: none;text-align: center;max-width: 100%;background-color: #dddddd">
                     <span class="viwec-text-content">Button</span>
                 </a>`,
 
@@ -346,56 +586,8 @@ jQuery(document).ready(function ($) {
                 unit: 'px',
                 data: {min: 0, max: 600}
             },
-            {
-                key: "padding_el_header",
-                inputType: SectionInput,
-                name: false,
-                section: styleSection,
-                data: {header: "Padding (px)"}
-            },
-            {
-                name: "Left",
-                key: "padding-left",
-                htmlAttr: "childStyle",
-                target: 'a',
-                section: styleSection,
-                col: 4,
-                unit: 'px',
-                inputType: NumberInput,
-                data: {id: 20, max: 250},
-            },
-            {
-                name: "Top",
-                key: "padding-top",
-                htmlAttr: "childStyle",
-                target: 'a',
-                section: styleSection,
-                col: 4,
-                unit: 'px',
-                inputType: NumberInput,
-                data: {id: 20},
-            },
-            {
-                name: "Right",
-                key: "padding-right",
-                htmlAttr: "childStyle",
-                target: 'a',
-                section: styleSection,
-                col: 4,
-                unit: 'px',
-                inputType: NumberInput,
-                data: {id: 20, max: 250},
-            }, {
-                name: "Bottom",
-                key: "padding-bottom",
-                htmlAttr: "childStyle",
-                target: 'a',
-                section: styleSection,
-                col: 4,
-                unit: 'px',
-                inputType: NumberInput,
-                data: {id: 20},
-            }],
+
+        ],
         inheritProp: ['text', 'alignment', 'margin']//, 'background']
     });
 
@@ -468,6 +660,37 @@ jQuery(document).ready(function ($) {
                 section: contentSection,
                 col: 16,
                 inputType: TextInput
+            },
+            {
+                key: "options",
+                inputType: SectionInput,
+                name: false,
+                section: contentSection,
+                data: {header: i18n['options']}
+            },
+            {
+                name: i18n['show_sku'],
+                key: "show_sku",
+                htmlAttr: "show_sku",
+                section: contentSection,
+                col: 16,
+                inputType: CheckboxInput,
+                onChange(element, value) {
+                    if (value) {
+                        element.find('.viwec-product-name, .viwec-p-name').append('<small class="viwec-product-sku"> (#SKU)</small>');
+                    } else {
+                        element.find('.viwec-product-sku').remove();
+                    }
+                    return element;
+                }
+            },
+            {
+                name: i18n['remove_product_link'],
+                key: "remove_product_link",
+                htmlAttr: "remove_product_link",
+                section: contentSection,
+                col: 16,
+                inputType: CheckboxInput,
             },
             {
                 key: "table_style",
@@ -1371,12 +1594,37 @@ jQuery(document).ready(function ($) {
         type: "html/shipping_address",
         name: i18n['shipping_address'],
         icon: 'shipping-address',
-        html: `<div>
+        html: `<div class="viwec-shipping-address-title viwec-toggle-display"><p class="viwec-shipping-address-title-text" style="font-size: 20px;margin-bottom: 20px"></p></div><div>
             John Doe</br>
             Ap #867-859 Sit Rd.</br>
             Azusa, NY 10001</br>
             United States (US)</br>
             </div>`,
+        properties: [
+            {
+                key: "shipping",
+                inputType: SectionInput,
+                name: false,
+                section: contentSection,
+                data: {header: "Shipping address"},
+            },
+            {
+                name: "Title",
+                key: "data-shipping_address_title",
+                target: '.viwec-shipping-address-title-text',
+                htmlAttr: "innerHTML",
+                section: contentSection,
+                col: 32,
+                inputType: TextInput,
+                renderShortcode: true,
+                data: {shortcodeTool: true},
+                onChange: function (element, value, viewValue, input, component, property) {
+                    element.find('.viwec-shipping-address-title-text').html(viewValue);
+                    viWecFunctions.propertyOnChange(element, value);
+                    return element;
+                }
+            }
+        ],
         inheritProp: ['text', 'alignment', 'padding', 'background']//, 'alignment', 'border']
     });
 
@@ -1797,11 +2045,12 @@ jQuery(document).ready(function ($) {
         // inheritProp: ['background']//
     });
 
+
     ViWec.Components.add({
         type: "html/wc_hook",
         name: 'WC Hook',//i18n['spacer'],
         icon: 'hook',
-        html: `<div class="viwec-hook-interface">Hook: woocommerce_email_before_order_table</div>`,
+        html: viWecTmpl('viwec-wc-hook', {}),
         info: `<div class="viwec dashicons dashicons-info red"><span class="info-content-popup">
                     <strong><u>Example:</u></strong>
                     <br/>
@@ -1839,10 +2088,34 @@ jQuery(document).ready(function ($) {
                 },
                 onChange(element, value) {
                     if (!value) value = 'woocommerce_email_before_order_table';
-                    element.find('.viwec-hook-interface').text('Hook: ' + value);
+                    element.find('.viwec-hook-name').text('(' + value + ')');
                     return element;
                 }
             },
+
+            headerGroup('heading', 'Heading', true),
+
+            fontSize('h2'),
+            fontWeight('h2'),
+            lineHeight('h2'),
+            textColor('h2'),
+            bgColor('h2'),
+            ...paddingGroup('h2'),
+
+            headerGroup('table', 'Table', true),
+            fontSize('.td'),
+            lineHeight('.td'),
+            ...paddingGroup('.td'),
+
+            headerGroup('table_head', 'Table head', true),
+            textColor('.head.td'),
+            bgColor('.head.td'),
+            ...borderGroup('.head.td'),
+
+            headerGroup('table_body', 'Table body', true),
+            textColor('.body.td'),
+            bgColor('.body.td'),
+            ...borderGroup('.body.td'),
         ],
     });
 
@@ -1851,7 +2124,7 @@ jQuery(document).ready(function ($) {
         name: 'Heading',//i18n['spacer'],
         icon: 'header',
         category: 'recover',
-        html: `<div>The heading of original email will be transferred here</div>`,
+        html: viWecTmpl('viwec-recover-email-heading', {}),
         inheritProp: ['text', 'alignment', 'padding', 'background']
     });
 
@@ -1860,8 +2133,78 @@ jQuery(document).ready(function ($) {
         name: 'Content',//i18n['spacer'],
         icon: 'transfer',
         category: 'recover',
-        html: `<div>The content of original email will be transferred here</div>`,
+        html: viWecTmpl('viwec-recover-email-content', {}),
+
+        properties: [
+            headerGroup('p', 'Paragraph', true),
+            fontSize('p'),
+            fontWeight('p'),
+            lineHeight('p'),
+            textColor('p'),
+            bgColor('p'),
+            ...paddingGroup('p'),
+
+            headerGroup('heading', 'Heading', true),
+            fontSize('h2'),
+            fontWeight('h2'),
+            lineHeight('h2'),
+            textColor('h2'),
+            bgColor('h2'),
+            ...paddingGroup('h2'),
+
+            headerGroup('table_head', 'Table head', true),
+            fontSize('.head.td'),
+            lineHeight('.head.td'),
+            fontWeight('.head.td'),
+            textColor('.head.td'),
+            bgColor('.head.td'),
+            ...borderGroup('.head.td'),
+
+            headerGroup('table_body', 'Table body', true),
+            fontSize('.body.td'),
+            lineHeight('.body.td'),
+            fontWeight('th.body.td', 'Label font weight'),
+            fontWeight('td.body.td', 'Value font weight'),
+            textColor('.body.td'),
+            bgColor('.body.td'),
+            ...borderGroup('.body.td'),
+            ...paddingGroup('.td'),
+            {
+                name: 'Show product image',
+                key: "show_img",
+                htmlAttr: "show_img",
+                section: styleSection,
+                col: 16,
+                inputType: CheckboxInput,
+                onChange(element, value) {
+                    if (value && value.toString() === 'true') {
+                        element.find('img').show();
+                        $('input[name=viwec_enable_img_for_default_template]').val(true);
+                    } else {
+                        element.find('img').hide();
+                        $('input[name=viwec_enable_img_for_default_template]').val(false);
+                    }
+                    return element;
+                }
+            },
+            {
+                name: "Image size",
+                key: "width",
+                htmlAttr: "childStyle",
+                target: 'img',
+                section: styleSection,
+                col: 16,
+                inputType: NumberInput,
+                unit: 'px',
+                data: {min: 0, max: 300, step: 1},
+                onChange(element, value) {
+                    $('input[name=viwec_img_size_for_default_template]').val(value);
+                    return element;
+                }
+            },
+        ]
     });
+
 
     ViWec.Components.add({
         type: "html/suggest_product_lock",

@@ -1,182 +1,273 @@
-=== Email Template Customizer for WooCommerce ===
+=== Mailonix - Email Template Customizer for WooCommerce ===
 Contributors: villatheme, mrt3vn
 Donate link: http://www.villatheme.com/donate
-Tags: wordpress, woocommerce, email, email template, email customizer, woocommerce email
-Requires PHP: 7.0
-Requires at least: 5.0
-Tested up to: 5.5
-Stable tag: 1.0.0
-License: GPLv2 or later
+Tags: woocommerce, email, email template, email customizer, woocommerce email
+Requires PHP: 7.4
+WC requires at least: 7.0
+Requires at least: 6.2
+Tested up to: 7.1
+WC tested up to: 11.2
+Stable tag: trunk
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Make your WooCommerce emails become professional.
 
 == Description ==
 
-Email Template Customizer for WooCommerce is a helpful tool that helps you build and customize the Email template for WooCommerce. The plugin provides a wide sort of component for users to build a completed email. You can easily drag and drop, edit and style for transaction emails using Layouts, insert desire contents with no coding knowledge required. All you need to do is a couple of mouse clicks to create and experience your email template that will be sent to your customers.
+If the default email template of WooCommerce looks plain to you, and you are looking for a way to customize WooCommerce emails, here is what you need. Email Template Customizer for WooCommerce is a helpful tool that helps you build and
+customize WooCommerce emails. The plugin provides sufficient basic elements and WooCommerce elements as well as developmental tools for users to build a complete email. You can easily drag and drop, edit, and customize the layouts/contents inside the email templates with no coding knowledge required. Try our plugin to make the template look friendly and match your store design, customize WooCommerce emails sending to customers all you want, effortlessly.
 
->[Try the Demo](https://emails.new2new.com "Demo Email Template Customizer for WooCommerce") | [Documents](https://docs.villatheme.com/woocommerce-email-template-customizer/
-"Documents") | [Pro Version](https://1.envato.market/BZZv1 "Pro Version") | [Facebook group](https://www.facebook.com/groups/villatheme
+>[Try the Demo](https://new2new.com/?item=woocommerce-email-template-customizer  "Demo Email Template Customizer for WooCommerce") | [Documents](https://docs.villatheme.com/?item=woocommerce-email-template-customizer
+"Documents") | [Pro Version](https://villatheme.com/extensions/woocommerce-email-template-customizer/ "Pro Version") | [Facebook group](https://www.facebook.com/groups/villatheme
 "VillaTheme")
 
-[youtube https://www.youtube.com/watch?v=BIwT6G07fK0]
+###Preview Email Template Customizer for WooCommerce
+[youtube https://youtu.be/Fkqu0uPyeKs]
+
+###How to install and use the plugin
+[youtube https://www.youtube.com/watch?v=h9rVL052tyI]
 
 ### Important Notice:
 
-&#9658; Plugin works based on WooCommerce plugin. Version 5.0 and above.
+&#9658; Plugin works based on WooCommerce plugin.
 
 &#9658; The plugin is released on WordPress.org and you can use plugin as free to build themes for sale.
 
-###THE PLUGIN FEATURES:
-&#9658; Easily drag and drop elements to build and customize emails: – The user-friendly email template builder allows you to build professional and outstanding WooCommerce email templates.
-&#9658; Email Elements – Add different elements (Basic, Woocommerce and hooks) to your email template with full shopping information of WooCommerce and users' information. The editing tab will show allow you to work directly on fast and effectively each element.
-&#9658; Unlimited Number of Rows – unlimited rows can be added to the email template and include everything you need in the emails.
-&#9658; Live Preview of Changes – visually observe emails by the preview, update any changes in the preview mode, integrate to see on the desktop, mobile.
-&#9658; Send Test Emails – Check the email design before the real sending.
-&#9658; Add Images to WooCommerce Emails – Add images in your email templates and make them attractive with banners, logos, featured images, etc.
-&#9658; Display Dynamic Data with Placeholders – Displaying placeholders makes it easy to design templates. Placeholders such as customer name, site name, User name, Password, My account URL which will be replaced by real user/order data while sending the WooCommerce emails.
-&#9658; Responsive and work perfectly on any devices.
+###With Email Template Customizer for WooCommerce, you can:
 
-###EMAIL ELEMENTS
+- Create and customize WooCommerce emails as many as you want, with several provided elements.
 
-#Basic Elements
+- Drag and drop to change the position of elements on the template
 
-&#9658; **Text**: Add text content to the template and customize the font color, font size, alignment, border width, insert/edit link, insert/edit image, shortcode, info icon,
-social icon, border style, border color, background color, text padding, and text margin.
-&#9658; **Divider**: Add a single line divider to the template and choose a style for the divider. Customize the style, width, height, color, alignment, margin and padding of the
-divider.
-&#9658; **Socials**: Add social icons to the email template, enter your ULRs in the placeholder including Facebook, Twitter, Instagram.
-&#9658; **Image**: Add an image to the email template and adjust its size and alignment, border style, border color, background color, text padding, and text margin.
-&#9658; **Button**: Add and customize the button: Name, the link of a button, style the border, alignment, background and padding.
-&#9658; **Menu bar**: Add and customize the menu bar or named the navigation bar that includes links to the most important sections of the site: Home, Shop, Contact...
-&#9658; **Contact**: Display contact information with icons on the email template.
-&#9658; **Spacer**: Add a space between other elements and customize its height, borders with style and color, and the background color.
+- Send a test email before the real sending.
 
-#WooCommerce Elements
+- Preview email before sending with Desktop and Mobile version
 
-&#9658; **Order detail**: Display fully the details of orders with customization for the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
-&#9658; **Order total**: Display total of orders including Subtotal, discount, shipping, payment method, order fully refunded, total...with customization for the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
-&#9658; **Billing Details**: Display the billing details in the email template with customization for the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
-&#9658; **Shipping Details**: Display the shipping details in the template and customize the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
-&#9658; WooCommerce Hooks
-- Add the hooks provided by WooCommerce into the email templates.
+- Choose direction. This feature is helpful when you switch between languages with directions from LTR or RTL
 
-###PRO VERSION
+- Import and export template to another site in which the plugin is also installed and activated.
 
-&#9658; **Products**: Recommend some products and links to the products in your store.
-&#9658; **Coupons**: Helps you display a coupon that customers get and display on the email template. Customers can copy the coupon and apply for their order.
-&#9658; **Post**: Helps you display your posts the email template and links to those posts in your store.
-&#9658; **Advanced options**: In addition, the plugin integrated with some advanced options that allow you set rules to send an email if an order matches the rules. For example, you want to send an current email template to United State in Shoes category if the order hits to a specific amount. Therefore, you can manage emails which be sent to each customer’s group as you want.
-- **Billing countries**: Select countries which the email template is applied to.
-- **Categories**: Select categories which the email template is applied to.
-- **Min order**: Send the email template to the orders hit this min amount.
-- **Max order**: Send this email template to the orders hit this min amount.
+&#9658; Customize WooCommerce emails with Basic elements
+The plugin provides Basic elements that you can use to customize WooCommerce emails with:
 
-###MAY BE YOU NEED
+- **Text**: Add content with text element to the template and customize the element with: the text color, font size, alignment, border width, insert/edit link, insert/edit image, shortcode, info icon, social icon, border style, border color, background color, text padding, and text margin.
 
-[Product Variations Swatches for WooCommerce](http://bit.ly/product-variations-swatches-for-woocommerce): Professional and beautiful colors, buttons, images, variation images and radio variations swatches
+- **Divider**: Add a single line divider to the template and choose a style for the divider. Similar to text, the admin can customize the style, width, height, color, alignment, margin, and padding of the divider.
 
-[Orders Tracking for WooCommerce](http://bit.ly/woo-orders-tracking): Import orders tracking number and send tracking info to customers
+- **Socials**: Add social icons to customize WooCommerce emails, enter your URL links in the placeholder.
 
-[Abandoned Cart Recovery For WooCommerce](http://bit.ly/woo-abandoned-cart-recovery): Capture abandoned carts & send reminder emails to customers.
+- **Image**: Add an image to the email template and adjust its size and alignment, border style, border color, background color, text padding, and text margin.
 
-[Import Shopify to WooCommerce](http://bit.ly/import-shopify-to-woocommerce): Import Shopify to WooCommerce plugin help you import all products from your Shopify store to WooCommerce
+- **Button**: Add and customize the button: Name, the link of a button, style the border, alignment, background, and padding.
 
-[Customer Coupons for WooCommerce](http://bit.ly/woo-customer-coupons): Display coupons on your website
+- **Menu bar**: Add and customize the menu bar or name the navigation bar that includes links to the most important sections of the site for instance Home, Shop, Contact…
 
-[Custom Email Blocks for WooCommerce](http://bit.ly/woo-custom-email-blocks): Create your own professional email design & content for all your outgoing emails
+- **Contact**: Display contact information with icons in the email template.
 
-[Virtual Reviews for WooCommerce](http://bit.ly/woo-virtual-reviews): Virtual Reviews for WooCommerce helps generate virtual reviews, display canned reviews for newly created store
+- **Spacer**: Add a space between elements and customize its height, borders with style and color, and the background color.
 
-[Thank You Page Customizer for WooCommerce](http://bit.ly/woo-thank-you-page-customizer): Customize your “Thank You” page and give coupons to customers after a successful order
+&#9658; Customize WooCommerce emails with WooCommerce elements
 
-[Sales Countdown Timer](http://bit.ly/sales-countdown-timer): Create a sense of urgency with a countdown to the beginning or end of sales, store launch or other events
+- **Order detail**: This element displays the full details of orders with customization of the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
 
-[EU Cookies Bar](http://bit.ly/eu-cookies-bar): A very simple plugin which helps your website comply with Cookie Law
+- **Order total**: This element displays the total amount of orders. The admin can customize the color, size, and alignment of the heading and details separately as well as the borders, background color, padding, margin.
 
-[Lucky Wheel for WooCommerce](http://bit.ly/woo-lucky-wheel): Offer customers to spin for coupons by entering their emails.
+- **Order subtotal**: This element helps you display specific components of orders: including Subtotal, discount, shipping, payment method, order fully refunded, …then, you can customize the color, size, and alignment of the heading and details separately. Also, customize the borders, background color, padding, margin.
 
-[WordPress Lucky Wheel](http://bit.ly/wp-lucky-wheel): WordPress Lucky Wheel gives you the best solution to get emails address from visitors of your WordPress website
+- **Shipping method**: This element helps you display the shipping method, you can customize the borders, background color, padding, margin.
 
-[Advanced Product Information for WooCommerce](http://bit.ly/woo-advanced-product-information): Display more intuitive information of products such as sale countdown, sale badges, who recently bought products, rank of products in their categories, available payment methods...
+- **Payment method**: This element helps you display the payment method of the order, you can customize the borders, background color, padding, margin.
 
-[LookBook for WooCommerce](http://bit.ly/woo-lookbook): Create beautiful Lookbooks, Shoppable with Product Tags
+- **Billing address**: Displays the billing details in the email with customization of the color, size, and alignment of the heading and details separately. Moreover, customize the borders, background color, padding, margin.
 
-[Photo Reviews for WooCommerce](http://bit.ly/woo-photo-reviews): Allow posting reviews include product pictures, review reminder, review for coupons.
+- **Shipping address**: Displays the shipping details in the email and customizes the color, size, and alignment of the heading and details separately as well as the borders, background color, padding, margin.
 
-[Product Builder for WooCommerce](http://bit.ly/woo-product-builder): Allows your customers to build a full product set from small parts step by step. The plugin works base on WooCommerce with many useful features like compatible, email completed product, attributes filters.
+With Advanced options, the admin can not only set the rules, but also can select the email type, change direction (this option is helpful when you use the RTL languages), preview on different devices, and send a test email, as well as add a note for the template.
 
-[Boost Sales for WooCommerce](http://bit.ly/woo-boost-sales): Increase profit on every single order with Up-selling and Cross-selling
+###Pro version
 
-[Free Shipping Bar for WooCommerce](http://bit.ly/woo-free-shipping-bar): Use free shipping as a marketing tool, encourage customers to pay more for free shipping.
+- All free version features
 
-[Notification for WooCommerce](http://bit.ly/woo-notification): Social Proof Marketing plugin. Live recent order on the front-end of your site.
+- Create customizable blocks and add them to any template
 
-[Multi Currency for WooCommerce](http://bit.ly/woo-multi-currency): Switches to different currencies easily and accepts payment with only one currency or all currencies.
+- Show report of how many times customers click and order the suggested products
 
-[Coupon Box for WooCommerce](http://bit.ly/woo-coupon-box-free): Subscribe emails for discount coupons
+- The responsive point helps to display the template as designed on any device
+
+- Send emails with files attached
+
+- Set rules to apply to each template. You can create multiple email templates for orders based on different conditions, such as payment methods, billing countries, minimum/maximum order price, order item products, or the order language if you use WPML, Polylang, or TranslatePress.
+
+&#9658; Advanced elements
+
+- **Products**: Helps you recommend some products and redirects the customers to the single product page in your store when they click on a particular suggested product
+
+- **Coupons**: Helps you display a coupon that customers get. Then, customers can copy the coupon code and apply it to their order.
+
+- **Post**: Helps you customize WooCommerce emails with your posts, then redirect the customers to those posts in your store when they click on the posts in the email.
+Customize WooCommerce emails with WC Hook that can be dragged and dropped to change position
+Customize WooCommerce emails with the WC Hook Element that allows you to insert content from a 3rd plugin at points wherever the hook is run.
+
+&#9658;Customize WooCommerce emails with Advanced options
+
+In addition, Email Template Customizer for WooCommerce is integrated with some advanced options that allow you to set rules and send an email if the order matches the rules. For example, you want to send a current email template to a customer in the United States – Shoe category if the order hits a specific amount. By setting the rules, you can manage emails that will be sent to each customer’s group as you want.
+
+- **Billing countries**: Select countries the email template is applied to.
+
+- **Categories**: Select categories the email template is applied to.
+
+- **Min order**: Send the email template to the orders that hit this min amount.
+
+- **Max order**: Send this email template to the orders that hit this min amount.
+
+### MAY BE YOU NEED
+
+[9MAIL - WordPress Email Templates Designer](https://wordpress.org/plugins/9mail-wp-email-templates-designer/)
+
+[9Map - Map Multi Locations](https://wordpress.org/plugins/9map-map-multi-locations/)
+
+[Abandoned Cart Recovery for WooCommerce](https://wordpress.org/plugins/woo-abandoned-cart-recovery/)
+
+[Advanced Product Information for WooCommerce](https://wordpress.org/plugins/woo-advanced-product-information/)
+
+[AFFI - Affiliate Marketing for WooCommerce](https://wordpress.org/plugins/affi-affiliate-marketing-for-woo/)
+
+[ALD - Dropshipping and Fulfillment for AliExpress and WooCommerce](https://wordpress.org/plugins/woo-alidropship/)
+
+[Boost Sales for WooCommerce - Set up Up-Sells & Cross-Sells Popups & Auto Apply Coupon](https://wordpress.org/plugins/woo-boost-sales/)
+
+[Bopo - WooCommerce Product Bundle Builder](https://wordpress.org/plugins/bopo-woo-product-bundle-builder/)
+
+[Bulky - Bulk Edit Products for WooCommerce](https://wordpress.org/plugins/bulky-bulk-edit-products-for-woo/)
+
+[Cart All In One For WooCommerce](https://wordpress.org/plugins/woo-cart-all-in-one/)
+
+[Catna - Woo Name Your Price and Offers](https://wordpress.org/plugins/catna-woo-name-your-price-and-offers/)
+
+[Checkout Upsell Funnel for WooCommerce](https://wordpress.org/plugins/checkout-upsell-funnel-for-woo/)
+
+[ChinaDS – Tmall-Taobao Dropshipping for WooCommerce](https://wordpress.org/plugins/chinads-dropshipping-taobao-woocommerce/)
+
+[Clear Autoptimize Cache Automatically](https://wordpress.org/plugins/clear-autoptimize-cache-automatically/)
+
+[COMPE - WooCommerce Compare Products](https://wordpress.org/plugins/compe-woo-compare-products/)
+
+[Coreem - Coupon Reminder for WooCommerce](https://wordpress.org/plugins/woo-coupon-reminder/)
+
+[Coupon Box for WooCommerce](https://wordpress.org/plugins/woo-coupon-box/)
+
+[CURCY - Multi Currency for WooCommerce - Smoothly on WooCommerce 9.x](https://wordpress.org/plugins/woo-multi-currency/)
+
+[Customer Coupons for WooCommerce](https://wordpress.org/plugins/woo-customer-coupons/)
+
+[DEPART - Deposit and Part payment for Woo](https://wordpress.org/plugins/depart-deposit-and-part-payment-for-woo/)
+
+[EPOI - WP Points and Rewards](https://wordpress.org/plugins/epoi-wp-points-and-rewards/)
+
+[EPOW - Custom Product Options for WooCommerce](https://wordpress.org/plugins/epow-custom-product-options-for-woocommerce/)
+
+[EU Cookies Bar for WordPress](https://wordpress.org/plugins/eu-cookies-bar/)
+
+[EXMAGE - WordPress Image Links](https://wordpress.org/plugins/exmage-wp-image-links/)
+
+[Faview - Virtual Reviews for WooCommerce](https://wordpress.org/plugins/woo-virtual-reviews/)
+
+[FEWC - Extra Checkout Fields For WooCommerce](https://wordpress.org/plugins/fewc-extra-checkout-fields-for-woocommerce/)
+
+[Free Shipping Bar for WooCommerce](https://wordpress.org/plugins/woo-free-shipping-bar/)
+
+[GIFT4U - Gift Cards All in One for Woo](https://wordpress.org/plugins/gift4u-gift-cards-all-in-one-for-woo/)
+
+[HANDMADE - Dropshipping for Etsy and WooCommerce](https://wordpress.org/plugins/handmade-dropshipping-for-etsy-and-woo/)
+
+[HAPPY - Helpdesk Support Ticket System](https://wordpress.org/plugins/happy-helpdesk-support-ticket-system/)
+
+[Jagif - WooCommerce Free Gift](https://wordpress.org/plugins/jagif-woo-free-gift/)
+
+[LookBook for WooCommerce - Shoppable with Product Tags](https://wordpress.org/plugins/woo-lookbook/)
+
+[Lucky Wheel for WooCommerce - Spin a Sale](https://wordpress.org/plugins/woo-lucky-wheel/)
+
+[Lucky Wheel Giveaway](https://wordpress.org/plugins/wp-lucky-wheel/)
+
+[Notification for WooCommerce | Boost Your Sales - Recent Sales Popup - Live Feed Sales - Upsells](https://wordpress.org/plugins/woo-notification/)
+
+[Orders Tracking for WooCommerce](https://wordpress.org/plugins/woo-orders-tracking/)
+
+[Photo Reviews for WooCommerce](https://wordpress.org/plugins/woo-photo-reviews/)
+
+[Pofily - WooCommerce Product Filters](https://wordpress.org/plugins/pofily-woo-product-filters/)
+
+[PRENA - Product Pre-Orders for WooCommerce](https://wordpress.org/plugins/product-pre-orders-for-woo/)
+
+[Product Builder for WooCommerce - Custom PC Builder](https://wordpress.org/plugins/woo-product-builder/)
+
+[Product Size Chart For WooCommerce](https://wordpress.org/plugins/product-size-chart-for-woo/)
+
+[Product Variations Swatches for WooCommerce](https://wordpress.org/plugins/product-variations-swatches-for-woocommerce/)
+
+[REDIS - WooCommerce Dynamic Pricing and Discounts](https://wordpress.org/plugins/redis-woo-dynamic-pricing-and-discounts/)
+
+[REES - Real Estate for Woo](https://wordpress.org/plugins/rees-real-estate-for-woo/)
+
+[S2W - Import Shopify to WooCommerce](https://wordpress.org/plugins/import-shopify-to-woocommerce/)
+
+[Sales Countdown Timer](https://wordpress.org/plugins/sales-countdown-timer/)
+
+[SUBRE – Product Subscription for WooCommerce - Recurring Payments](https://wordpress.org/plugins/subre-product-subscription-for-woo/)
+
+[Suggestion Engine for WooCommerce](https://wordpress.org/plugins/woo-suggestion-engine/)
+
+[Thank You Page Customizer for WooCommerce - Increase Your Sales](https://wordpress.org/plugins/woo-thank-you-page-customizer/)
+
+[TMDS - Dropshipping for TEMU and Woo](https://wordpress.org/plugins/tmds-dropshipping-for-temu-and-woo/)
+
+[VARGAL - Additional Variation Gallery for WooCommerce](https://wordpress.org/plugins/vargal-additional-variation-gallery-for-woo/)
+
+[VillaTheme Core](https://wordpress.org/plugins/villatheme-core/)
+
+[VIMA - Multi Customer Addresses for Woo](https://wordpress.org/plugins/vima-multi-customer-addresses-for-woo/)
+
+[VISeek - Easy Custom Search](https://wordpress.org/plugins/viseek-easy-custom-search/)
+
+[W2S - Migrate WooCommerce to Shopify](https://wordpress.org/plugins/w2s-migrate-woo-to-shopify/)
+
+[WebPOS – Point of Sale for WooCommerce](https://wordpress.org/plugins/webpos-point-of-sale-for-woocommerce/)
+
+[WPBulky - WordPress Bulk Edit Post Types](https://wordpress.org/plugins/wpbulky-wp-bulk-edit-post-types/)
 
 ### Documentation
 
-&#9658; [Getting Started](http://docs.villatheme.com/woo-email-template-customizer/)
+&#9658; [Getting Started](https://docs.villatheme.com/?item=woocommerce-email-template-customizer)
 
 ### Plugin Links
 
-&#9658; [Project Page](https://villatheme.com)
-&#9658; [Documentation](http://docs.villatheme.com/woo-email-template-customizer/)
-&#9658; [Report Bugs/Issues](https://villatheme.com/supports)
+&#9658; [Project Page](https://villatheme.com/extensions/woocommerce-email-template-customizer/)
+&#9658; [Documentation](https://docs.villatheme.com/?item=woocommerce-email-template-customizer)
+&#9658; [Report Bugs/Issues](https://villatheme.com/knowledge-base/security-is-our-priority/)
 
 == Installation ==
 
 1. Unzip the download package
-1. Upload `email-template-customizer-for-woo` to the `/wp-content/plugins/` directory
-1. Activate the plugin through the 'Plugins' menu in WordPress
+2. Upload `email-template-customizer-for-woo` to the `/wp-content/plugins/` directory
+3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Frequently Asked Questions ==
 
 == Screenshots ==
+1. Edit email
 
 == Changelog ==
-/**1.0.2.4 - 2020.11.27 **/
-- Fixed: Get style attribute on FireFox
-- Updated: Add more social icons & social icon width
+2026.11.06 - version 1.3.6
+- Fixed: Incorrect text domain in translation function calls
+- Updated: VillaTheme support
 
-/**1.0.2.3 - 2020.11.18 **/
-- Updated: survey link
 
-/**1.0.2.1 - 2020.11.17 **/
-- Updated: Add hook, class for 3rd plugin compatible
-- Updated: Deactivate survey
-
-/**1.0.2 - 2020.10.26 **/
-- Updated: Add woocommerce_email_order_meta hook
-
-/**1.0.1.9 - 2020.10.24 **/
-- Updated: Add file compatible.php
-
-/**1.0.1.8 - 2020.10.23 **/
-- Updated: Compatible with Claudio Sanches - Correios for WooCommerce
-
-/**1.0.1.7 - 2020.10.23 **/
-- Updated: Default template
-- Updated: Admin note
-- Fixed: replace some shortcodes
-
-/**1.0.1.6 - 2020.10.19 **/
-- Fixed: Add sample via URL params
-
-/**1.0.1.5 - 2020.10.18 **/
-- Fixed: Activate samples
-
-/**1.0.1.4 - 2020.10.17 **/
-- Updated: Hooks for 3rd party plugin make compatible
-
-/**1.0.1.3 - 2020.10.12 **/
-- Fixed: customer note
-- Updated: WooCommerce hooks
-
-/**1.0.1.2 - 2020.10.05 **/
+2020.10.05 - version 1.0.1.2
 - Fixed: shortcode {user_login}
-
-~ The first released.
-
-~ The first released.
+- The first released.
+- VillaThemePlugins:[{"title":"Freetop - WooCommerce Free Shipping Bar - Increase Average Order Value","link":"https:\/\/villatheme.com\/extensions\/woocommerce-free-shipping-bar\/","thumb":"https:\/\/s3.envato.com\/files\/496252669\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2017\/03\/free-shipping-bar-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-free-shipping-bar\/","slug":"woocommerce-free-shipping-bar","demo_url":"https:\/\/new2new.com\/?item=woocommerce-free-shipping-bar","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-free-shipping-bar"},{"title":"EXMAGE - WordPress Image Links","link":"https:\/\/villatheme.com\/extensions\/exmage-wordpress-image-links\/","thumb":"https:\/\/s3.envato.com\/files\/648476901\/logo-80x80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/12\/exmage-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/exmage-wp-image-links\/","slug":"exmage-wp-image-links","demo_url":"https:\/\/new2new.com\/?item=exmage","document_url":"https:\/\/docs.villatheme.com\/?item=exmage"},{"title":"WebPOS - WooCommerce POS - Point of Sale - Restaurant - Grocery","link":"https:\/\/villatheme.com\/extensions\/webpos-woocommerce-pos-point-of-sale\/","thumb":"https:\/\/s3.envato.com\/files\/496243736\/icon-80x80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/11\/web-pos-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/webpos-point-of-sale-for-woocommerce\/","slug":"webpos-point-of-sale-for-woocommerce","demo_url":"https:\/\/new2new.com\/?item=webpos","document_url":"https:\/\/docs.villatheme.com\/?item=webpos"},{"title":"W2S - Migrate WooCommerce to Shopify","link":"https:\/\/villatheme.com\/extensions\/w2s-migrate-woocommerce-to-shopify\/","thumb":"https:\/\/s3.envato.com\/files\/496242887\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/08\/w2s-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/w2s-migrate-woo-to-shopify\/","slug":"w2s-migrate-woocommerce-to-shopify","demo_url":"https:\/\/new2new.com\/?item=w2s","document_url":"https:\/\/docs.villatheme.com\/?item=w2s"},{"title":"S2W - Import Shopify to WooCommerce - Migrate from Shopify to WooCommerce","link":"https:\/\/villatheme.com\/extensions\/s2w-import-shopify-to-woocommerce\/","thumb":"https:\/\/s3.envato.com\/files\/496247356\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/04\/01_preview-4.jpg","free_url":"https:\/\/wordpress.org\/plugins\/import-shopify-to-woocommerce\/","slug":"s2w-import-shopify-to-woocommerce","demo_url":"https:\/\/new2new.com\/?item=s2w","document_url":"https:\/\/docs.villatheme.com\/?item=s2w"},{"title":"Recarto - WooCommerce Abandoned Cart Recovery - Send Cart Recovery Email Plugin - SMS","link":"https:\/\/villatheme.com\/extensions\/woo-abandoned-cart-recovery\/","thumb":"https:\/\/s3.envato.com\/files\/496247157\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/06\/Cart-recovery-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-abandoned-cart-recovery\/","slug":"woocommerce-abandoned-cart-recovery","demo_url":"https:\/\/new2new.com\/?item=woocommerce-abandoned-cart-recovery","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-abandoned-cart-recovery"},{"title":"BuildKit - WooCommerce Product Builder - Custom PC Builder - Product Configurator","link":"https:\/\/villatheme.com\/extensions\/woocommerce-product-builder\/","thumb":"https:\/\/s3.envato.com\/files\/496248811\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2017\/05\/Product-Builder-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-product-builder\/","slug":"woocommerce-product-builder","demo_url":"https:\/\/new2new.com\/?item=woocommerce-product-builder","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-product-builder"},{"title":"ChinaDS \u2013 WooCommerce Tmall-Taobao Dropshipping","link":"https:\/\/villatheme.com\/extensions\/chinads-woocommerce-tmall-taobao-dropshipping\/","thumb":"https:\/\/s3.envato.com\/files\/496239932\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2022\/03\/01_preview-2.jpg","free_url":"https:\/\/wordpress.org\/plugins\/chinads-dropshipping-taobao-woocommerce\/","slug":"chinads-taobao-dropshipping-for-woocommerce","demo_url":"https:\/\/new2new.com\/?item=chinads","document_url":"https:\/\/docs.villatheme.com\/?item=chinads"},{"title":"CURCY - WooCommerce Multi Currency - Currency Switcher","link":"https:\/\/villatheme.com\/extensions\/woo-multi-currency\/","thumb":"https:\/\/s3.envato.com\/files\/496248550\/curcy-logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2016\/04\/curcy-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-multi-currency\/","slug":"woocommerce-multi-currency","demo_url":"https:\/\/new2new.com\/?item=woo-multi-currency","document_url":"https:\/\/docs.villatheme.com\/?item=woo-multi-currency"},{"title":"Bulky - WooCommerce Bulk Edit Products, Orders, Coupons","link":"https:\/\/villatheme.com\/extensions\/bulky-woocommerce-bulk-edit-products\/","thumb":"https:\/\/s3.envato.com\/files\/496245614\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/07\/01_preview-5.jpg","free_url":"https:\/\/wordpress.org\/plugins\/bulky-bulk-edit-products-for-woo\/","slug":"bulky-woocommerce-bulk-edit-products","demo_url":"https:\/\/new2new.com\/?item=bulky-woocommerce-bulk-edit-products","document_url":"https:\/\/docs.villatheme.com\/?item=bulky-woocommerce-bulk-edit-products"},{"title":"Mailonix - WooCommerce Email Template Customizer","link":"https:\/\/villatheme.com\/extensions\/woocommerce-email-template-customizer\/","thumb":"https:\/\/s3.envato.com\/files\/496246285\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2020\/02\/email-template-banner-590-1.jpg","free_url":"https:\/\/wordpress.org\/plugins\/email-template-customizer-for-woo\/","slug":"woocommerce-email-template-customizer","demo_url":"https:\/\/new2new.com\/?item=woocommerce-email-template-customizer","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-email-template-customizer"},{"title":"ALD - Aliexpress Dropshipping and Fulfillment for WooCommerce","link":"https:\/\/villatheme.com\/extensions\/aliexpress-dropshipping-and-fulfillment-for-woocommerce\/","thumb":"https:\/\/s3.envato.com\/files\/496246096\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/11\/01_preview-4.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-alidropship\/","slug":"aliexpress-dropshipping-and-fulfillment-for-woocommerce","demo_url":"https:\/\/new2new.com\/?item=aliexpress-dropshipping-and-fulfillment-for-woocommerce","document_url":"https:\/\/docs.villatheme.com\/?item=aliexpress-dropshipping-and-fulfillment-for-woocommerce"},{"title":"Revopic - WooCommerce Photo Reviews - Review Reminders - Review for Discounts","link":"https:\/\/villatheme.com\/extensions\/woocommerce-photo-reviews\/","thumb":"https:\/\/s3.envato.com\/files\/496248216\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2017\/11\/photo-review-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-photo-reviews\/","slug":"woocommerce-photo-reviews","demo_url":"https:\/\/new2new.com\/?item=woocommerce-photo-reviews","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-photo-reviews"},{"title":"Salevo - WooCommerce Boost Sales - WooCommerce Cross sell and Upsell","link":"https:\/\/villatheme.com\/extensions\/woocommerce-boost-sales\/","thumb":"https:\/\/s3.envato.com\/files\/496249068\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2017\/04\/Boost-sale-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-boost-sales\/","slug":"woocommerce-boost-sales","demo_url":"https:\/\/new2new.com\/?item=woocommerce-boost-sales","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-boost-sales"},{"title":"9MAIL - WordPress Email Templates Designer","link":"https:\/\/villatheme.com\/extensions\/9mail-wordpress-email-templates-designer\/","thumb":"https:\/\/s3.envato.com\/files\/496231601\/icon-80x80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2022\/03\/01_preview-4.jpg","free_url":"https:\/\/wordpress.org\/plugins\/9mail-wp-email-templates-designer\/","slug":"9mail-wordpress-email-templates-designer","demo_url":"https:\/\/new2new.com\/?item=9mail","document_url":"https:\/\/docs.villatheme.com\/?item=9mail"},{"title":"WPBulky - WordPress Bulk Edit Post Types","link":"https:\/\/villatheme.com\/extensions\/wpbulky-wordpress-bulk-edit-post-types\/","thumb":"https:\/\/s3.envato.com\/files\/496245248\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/09\/01_preview-3.jpg","free_url":"https:\/\/wordpress.org\/plugins\/wpbulky-wp-bulk-edit-post-types\/","slug":"wpbulky-wordpress-bulk-edit-post-types","demo_url":"https:\/\/new2new.com\/?item=wpbulky","document_url":"https:\/\/docs.villatheme.com\/?item=wpbulky"},{"title":"Bopo - WooCommerce Product Bundle Builder - Build Your Own Box","link":"https:\/\/villatheme.com\/extensions\/bopo-woocommerce-product-bundle-builder\/","thumb":"https:\/\/s3.envato.com\/files\/496244167\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/08\/01_preview-10.jpg","free_url":"https:\/\/wordpress.org\/plugins\/bopo-woo-product-bundle-builder\/","slug":"bopo-woo-product-bundle-builder","demo_url":"https:\/\/new2new.com\/?item=bopo","document_url":"https:\/\/docs.villatheme.com\/?item=bopo"},{"title":"Pofily - WooCommerce Product Filters -  SEO Product Filter","link":"https:\/\/villatheme.com\/extensions\/pofily-woocommerce-product-filters\/","thumb":"https:\/\/s3.envato.com\/files\/496244629\/Pofily.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/08\/01_preview-11.jpg","free_url":"https:\/\/wordpress.org\/plugins\/pofily-woo-product-filters\/","slug":"pofily-woocommerce-product-filters","demo_url":"https:\/\/new2new.com\/?item=pofily","document_url":"https:\/\/docs.villatheme.com\/?item=pofily"},{"title":"Upzell - WooCommerce Checkout Upsell Funnel - Order Bump","link":"https:\/\/villatheme.com\/extensions\/woocommerce-checkout-upsell-funnel\/","thumb":"https:\/\/s3.envato.com\/files\/496245742\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/08\/Checkout-upsell-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/checkout-upsell-funnel-for-woo\/","slug":"woocommerce-checkout-upsell-funnel","demo_url":"https:\/\/new2new.com\/?item=woocommerce-checkout-upsell-funnel","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-checkout-upsell-funnel"},{"title":"CartSuite - WooCommerce Cart All In One - One Click Checkout - Sticky|Side Cart","link":"https:\/\/villatheme.com\/extensions\/woocommerce-cart-all-in-one\/","thumb":"https:\/\/s3.envato.com\/files\/496245921\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/06\/Cart-all-in-one-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-cart-all-in-one\/","slug":"woo-cart-all-in-one","demo_url":"https:\/\/new2new.com\/?item=woocommerce-cart-all-in-one","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-cart-all-in-one"},{"title":"Trakoo - WooCommerce Orders Tracking - SMS - PayPal Tracking Autopilot","link":"https:\/\/villatheme.com\/extensions\/woocommerce-orders-tracking\/","thumb":"https:\/\/s3.envato.com\/files\/496289393\/Orders-tracking.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2019\/05\/order-tracking-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-orders-tracking\/","slug":"woocommerce-orders-tracking","demo_url":"https:\/\/new2new.com\/?item=woo-orders-tracking","document_url":"https:\/\/docs.villatheme.com\/?item=woo-orders-tracking"},{"title":"WordPress Lucky Wheel - Lucky Wheel Spin and Win","link":"https:\/\/villatheme.com\/extensions\/wordpress-lucky-wheel\/","thumb":"https:\/\/s3.envato.com\/files\/497038246\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/04\/01_preview-3.jpg","free_url":"https:\/\/wordpress.org\/plugins\/wp-lucky-wheel\/","slug":"wordpress-lucky-wheel","demo_url":"https:\/\/new2new.com\/?item=wordpress-lucky-wheel","document_url":"https:\/\/docs.villatheme.com\/?item=wordpress-lucky-wheel"},{"title":"Spinzo - WooCommerce Lucky Wheel - Spin to win","link":"https:\/\/villatheme.com\/extensions\/woocommerce-lucky-wheel\/","thumb":"https:\/\/s3.envato.com\/files\/496248112\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/03\/lucky-weel-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-lucky-wheel\/","slug":"woocommerce-lucky-wheel","demo_url":"https:\/\/new2new.com\/?item=woocommerce-lucky-wheel","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-lucky-wheel"},{"title":"Notivo - WooCommerce Notification - Boost Your Sales","link":"https:\/\/villatheme.com\/extensions\/woocommerce-notification-boost-sales\/","thumb":"https:\/\/s3.envato.com\/files\/496249627\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2016\/06\/notification-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-notification\/","slug":"woocommerce-notification","demo_url":"https:\/\/new2new.com\/?item=woocommerce-notification","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-notification"},{"title":"Thanko - WooCommerce Thank You Page Customizer - Increase Customer Retention Rate - Boost Sales","link":"https:\/\/villatheme.com\/extensions\/woocommerce-thank-you-page-customizer\/","thumb":"https:\/\/s3.envato.com\/files\/496247553\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/11\/thank-you-page-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-thank-you-page-customizer\/","slug":"woocommerce-thank-you-page-customizer","demo_url":"https:\/\/new2new.com\/?item=woo-thank-you-page-customizer","document_url":"https:\/\/docs.villatheme.com\/?item=woo-thank-you-page-customizer"},{"title":"Lookzy - WooCommerce Lookbook - Shop by Instagram - Shoppable with Product Tags","link":"https:\/\/villatheme.com\/extensions\/woocommerce-lookbook\/","thumb":"https:\/\/s3.envato.com\/files\/496248348\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/01\/lookbook-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-lookbook\/","slug":"woocommerce-lookbook","demo_url":"https:\/\/new2new.com\/?item=woocommerce-lookbook","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-lookbook"},{"title":"Coupzy - WooCommerce Coupon Box","link":"https:\/\/villatheme.com\/extensions\/woocommerce-coupon-box\/","thumb":"https:\/\/s3.envato.com\/files\/496247716\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2016\/01\/coupon-box-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-coupon-box\/","slug":"woocommerce-coupon-box","demo_url":"https:\/\/new2new.com\/?item=woo-coupon-box","document_url":"https:\/\/docs.villatheme.com\/?item=woo-coupon-box"},{"title":"Choosly - WooCommerce Product Variations Swatches","link":"https:\/\/villatheme.com\/extensions\/woocommerce-product-variations-swatches\/","thumb":"https:\/\/s3.envato.com\/files\/496273605\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2020\/03\/Product-Variations-Swatches-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/product-variations-swatches-for-woocommerce\/","slug":"woocommerce-product-variations-swatches","demo_url":"https:\/\/new2new.com\/?item=woo-product-variations-swatches","document_url":"https:\/\/docs.villatheme.com\/?item=woo-product-variations-swatches"},{"title":"Faview - Virtual Reviews for WooCommerce","link":"https:\/\/villatheme.com\/extensions\/faview-virtual-reviews-for-woocommerce\/","thumb":"","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/12\/faview-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/woo-virtual-reviews\/","slug":"woo-virtual-reviews","demo_url":"https:\/\/new2new.com\/?item=faview","document_url":"https:\/\/docs.villatheme.com\/?item=faview"},{"title":"Countix - Sales Countdown Timer for WooCommerce and WordPress","link":"https:\/\/villatheme.com\/extensions\/sales-countdown-timer\/","thumb":"https:\/\/s3.envato.com\/files\/496246971\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/06\/Sale-countdown-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/sales-countdown-timer\/","slug":"sales-countdown-timer","demo_url":"https:\/\/new2new.com\/?item=sales-countdown-timer","document_url":"https:\/\/docs.villatheme.com\/?item=sales-countdown-timer"},{"title":"TMDS - Dropshipping for TEMU and WooCommerce","link":"https:\/\/villatheme.com\/extensions\/tmds-dropshipping-for-temu-and-woo\/","thumb":"https:\/\/s3.envato.com\/files\/649149484\/logo-80x80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2024\/12\/tmds-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/tmds-dropshipping-for-temu-and-woo\/","slug":"tmds-dropshipping-for-temu-and-woo","demo_url":"https:\/\/new2new.com\/?item=tmds","document_url":"https:\/\/docs.villatheme.com\/?item=tmds"},{"title":"AFFI - WooCommerce Affiliate Marketing","link":"https:\/\/villatheme.com\/extensions\/affi-woocommerce-affiliate-marketing\/","thumb":"https:\/\/s3.envato.com\/files\/645395111\/logo-80-80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2024\/03\/AFFI-BANNER-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/affi-affiliate-marketing-for-woo\/","slug":"affi-woocommerce-affiliate-marketing","demo_url":"https:\/\/new2new.com\/?item=affi","document_url":"https:\/\/docs.villatheme.com\/?item=affi"},{"title":"VARGAL - Additional Variation Gallery for WooCommerce","link":"https:\/\/villatheme.com\/extensions\/vargal-additional-variation-gallery-for-woo\/","thumb":"https:\/\/s3.envato.com\/files\/648441473\/logo-80x80.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2025\/02\/vargal-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/vargal-additional-variation-gallery-for-woo\/","slug":"vargal-additional-variation-gallery-for-woo","demo_url":"https:\/\/new2new.com\/?item=vargal","document_url":"https:\/\/docs.villatheme.com\/?item=vargal"},{"title":"Sizor - WooCommerce Product Size Chart","link":"https:\/\/villatheme.com\/extensions\/woocommerce-product-size-chart\/","thumb":"https:\/\/s3.envato.com\/files\/523274014\/icon-80x80.png","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/01\/Product-Size-Chart-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/product-size-chart-for-woo\/","slug":"woocommerce-product-size-chart","demo_url":"https:\/\/new2new.com\/?item=woocommerce-product-size-chart","document_url":"https:\/\/docs.villatheme.com\/?item=woocommerce-product-size-chart"},{"title":"eCommerce Notification - Live Feed Recent Sales","link":"https:\/\/villatheme.com\/extensions\/ecommerce-notification\/","thumb":"https:\/\/s3.envato.com\/files\/497035723\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2017\/07\/01_preview-2.jpg","free_url":"","slug":"ecommerce-notification","demo_url":"https:\/\/new2new.com\/?item=wordpress-ecommerce-notification","document_url":"https:\/\/docs.villatheme.com\/?item=wordpress-ecommerce-notification"},{"title":"REES - Real Estate for WooCommerce","link":"https:\/\/villatheme.com\/extensions\/rees-real-estate-for-woocommerce\/","thumb":"https:\/\/woocommerce.com\/wp-content\/uploads\/2026\/01\/rees-160.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2024\/02\/rees-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/rees-real-estate-for-woo\/","slug":"rees-real-estate-for-woocommerce","demo_url":"https:\/\/new2new.com\/?item=rees","document_url":"https:\/\/docs.villatheme.com\/?item=rees"},{"title":"Catna - WooCommerce Name Your Price and Offers","link":"https:\/\/villatheme.com\/extensions\/catna-woocommerce-name-your-price-and-offers\/","thumb":"https:\/\/s3.envato.com\/files\/496245446\/logo.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/07\/01_preview-6.jpg","free_url":"https:\/\/wordpress.org\/plugins\/catna-woo-name-your-price-and-offers\/","slug":"catna-woocommerce-name-your-price-and-offers","demo_url":"https:\/\/new2new.com\/?item=catna-woocommerce-name-your-price-and-offers","document_url":"https:\/\/docs.villatheme.com\/?item=catna-woocommerce-name-your-price-and-offers"},{"title":"WordPress EU Cookies Bar - General Data Protection Regulation Compliance","link":"https:\/\/villatheme.com\/extensions\/wordpress-eu-cookies-bar\/","thumb":"","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2018\/06\/EU-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/eu-cookies-bar\/","slug":"eu-cookies-bar","demo_url":"https:\/\/new2new.com\/?item=eu-cookies-bar","document_url":"https:\/\/docs.villatheme.com\/?item=eu-cookies-bar"},{"title":"Prena - WooCommerce Product Pre-Orders","link":"https:\/\/villatheme.com\/extensions\/prena-woocommerce-product-pre-orders\/","thumb":"","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/02\/Prena-Product-Pre-Orders-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/product-pre-orders-for-woo\/","slug":"woocommerce-product-pre-orders","demo_url":"https:\/\/new2new.com\/?item=product-pre-orders-for-woo","document_url":"https:\/\/docs.villatheme.com\/?item=product-pre-orders-for-woo"},{"title":"Jagif - WooCommerce Free Gift","link":"https:\/\/automattic.pxf.io\/N9Vbov","thumb":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/08\/icon-80x80-5.jpg","image":"https:\/\/villatheme.com\/wp-content\/uploads\/2021\/08\/JAGIF-banner-590.jpg","free_url":"https:\/\/wordpress.org\/plugins\/jagif-woo-free-gift\/","slug":"jagif-woocommerce-free-gift","demo_url":"https:\/\/new2new.com\/?item=jagif","document_url":"https:\/\/docs.villatheme.com\/?item=jagif"}]
+- VillaThemeCampaign:{"heading":"Cyber Monday & Black Friday \u2014 50% off","description":"Treat your store \u2014 grab a VillaTheme plugin with code CYBER2026","link":"https:\/\/villatheme.com\/extensions\/","id":"cyber2026","start":"","end":"2026-12-31","loop":""}
 
 == Upgrade Notice ==
